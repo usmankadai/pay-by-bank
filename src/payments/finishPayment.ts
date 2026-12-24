@@ -1,6 +1,7 @@
 import type { Payment } from "./payment";
 import type { PaymentProvider } from "./paymentProvider";
 import type { PaymentStore } from "./paymentStore";
+import { saveAnswer } from "./saveAnswer";
 import type { PaymentStatus } from "./status";
 
 // Runs when the customer comes back from their bank, and returns the address of
@@ -18,7 +19,7 @@ export async function finishPayment(
   // Once we have an answer, refreshing this address or going back to it must not
   // send the payment again.
   if (payment.status === "created") {
-    await store.setStatus(payment.id, await askProvider(provider, payment, callback));
+    await saveAnswer(store, payment, await askProvider(provider, payment, callback));
   }
 
   return `/pay/${payment.id}`;

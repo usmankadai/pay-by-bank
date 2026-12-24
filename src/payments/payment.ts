@@ -29,6 +29,12 @@ export type Payment = {
   history: StatusChange[];
   // Demo mode only: what the visitor told the made-up bank to do.
   demoOutcome: ResultStatus | null;
+  // Sandbox mode only. The consent is the customer's permission to pay.
+  yapilyConsentId: string | null;
+  // Saved just before we send the payment, so we never send it twice.
+  sentToYapily: boolean;
+  // Yapily's own ID for the payment, once it has answered.
+  yapilyPaymentId: string | null;
 };
 
 // Takes only the product and an ID, so there is no way to pass in an amount,
@@ -48,5 +54,8 @@ export function newPayment(product: Product, id: string): Payment {
     status: "created",
     history: [{ status: "created", at: new Date().toISOString() }],
     demoOutcome: null,
+    yapilyConsentId: null,
+    sentToYapily: false,
+    yapilyPaymentId: null,
   };
 }
