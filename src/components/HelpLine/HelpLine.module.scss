@@ -1,0 +1,33 @@
+.help {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+// Never split the phone number or the reference across two lines.
+.phone,
+.reference {
+  white-space: nowrap;
+}
+
+.phone {
+  position: relative;
+  border-radius: 4px;
+  font-weight: 600;
+
+  // Keep the focus ring close, so it does not cover the words on each side.
+  &:focus-visible {
+    outline-offset: 0;
+  }
+
+  // An invisible area around the number, so it is 44px tall and easy to tap.
+  &::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 44px;
+    content: "";
+    transform: translateY(-50%);
+  }
+}
