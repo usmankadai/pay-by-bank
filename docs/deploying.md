@@ -5,8 +5,8 @@ The site runs on Vercel, with a PostgreSQL database from Neon. Both have a free 
 ## The first time
 
 1. **Add the project.** In Vercel, choose **Add New**, then **Project**, and import this repository from GitHub. Keep the settings Vercel suggests. The first build will fail and say `Set DATABASE_URL on Vercel`. That is expected.
-2. **Add the database.** Open the [Neon page in Vercel's marketplace](https://vercel.com/marketplace/neon) and choose **Install**. Pick the **London** region and the **Free** plan, and leave Auth and Realtime off. Connect it to this project for **Production** and **Preview**. Vercel then sets `DATABASE_URL` itself, so there is no password to copy.
-3. **Create the payments table.** Open the database in Neon, go to its **SQL Editor**, paste in everything from [database/schema.sql](../database/schema.sql) and run it.
+2. **Add the database.** In Vercel, open **Storage** and choose **Create** next to Neon. Pick the **London** region and the **Free** plan, and turn Auth and Realtime off. Connect it to this project for **Production** and **Preview**. Vercel then sets `DATABASE_URL` itself, so there is no password to copy.
+3. **Create the payments table.** On the database's page in Vercel, open **Query** and untick **Read-only**. Paste in everything from [database/schema.sql](../database/schema.sql) and run it, then tick **Read-only** again.
 4. **Build it again.** In Vercel, open **Deployments** and redeploy the one that failed.
 5. **Try it.** Pay for the lamp, then open the result page's address again. The payment should still be there.
 
@@ -17,6 +17,7 @@ After that, Vercel builds every pull request as a preview, and puts `main` onlin
 - **The site and the database are both in London**, set in `vercel.json`. Each page asks the database for the payment, so they should be close together. Vercel would otherwise run the site in the United States.
 - **The build fails without a database.** Vercel runs several copies of the site, and each has its own memory. Customers would lose their payments, with no error to explain it.
 - **Previews share the database with the live site.** Everything in it is made up, so this is simpler than one database for each preview.
+- **Node is fixed at version 24**, in `package.json` and `.nvmrc`. My computer, the checks and the live site all use the same one.
 - **No other site can show the checkout inside its own page.** This stops someone hiding it under a fake page to trick a customer into paying.
 
 ## Sandbox mode online
