@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Order } from "@/blocks/OrderPhoto/OrderPhoto";
+import { DemoNotice } from "@/components/DemoNotice/DemoNotice";
 import { StepHeading } from "@/components/StepHeading/StepHeading";
 import type { Product } from "@/config/products";
 import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
@@ -17,9 +18,9 @@ export function ChooseBankScreen({ product, order, children }: ChooseBankScreenP
     <CheckoutLayout product={product} light="on" order={order}>
       <StepHeading>Choose your bank</StepHeading>
       <div className={styles.banks}>{children}</div>
-      <p className={styles.notice}>
-        Demo checkout. The shop and banks are made up, and no real money moves.
-      </p>
+      <div className={styles.notice}>
+        <DemoNotice />
+      </div>
     </CheckoutLayout>
   );
 }

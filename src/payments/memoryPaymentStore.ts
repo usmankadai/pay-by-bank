@@ -30,8 +30,8 @@ export function createMemoryPaymentStore(): PaymentStore {
       return structuredClone(payments.get(id) ?? null);
     },
 
-    async setBank(id, bankId) {
-      return change(id, { bankId });
+    async setBank(id, bank) {
+      return change(id, { bank });
     },
 
     async setStatus(id, status) {

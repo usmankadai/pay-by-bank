@@ -1,21 +1,6 @@
 .details {
-  display: grid;
-  // The first column is in rem, so it grows when the customer makes text bigger.
-  grid-template-columns: 5.75rem minmax(0, 1fr);
-  gap: 9px 12px;
-  margin: 0;
   padding: 18px;
   border-radius: var(--radius-card);
   background: var(--card);
   box-shadow: var(--card-shadow);
-
-  dt {
-    color: var(--text-muted);
-  }
-
-  dd {
-    margin: 0;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
 }

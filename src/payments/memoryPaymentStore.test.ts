@@ -4,6 +4,8 @@ import { walnutDeskLamp } from "@/config/products";
 import { createMemoryPaymentStore } from "./memoryPaymentStore";
 import { newPayment } from "./payment";
 
+const beacon = { id: "beacon", name: "Beacon" };
+
 beforeEach(() => {
   vi.useFakeTimers({ now: new Date("2027-01-04T14:32:00Z") });
 });
@@ -27,7 +29,7 @@ test("gives back the payment it saved", async () => {
 test("has nothing for an ID it does not know", async () => {
   const { store } = await storeWithPayment();
   expect(await store.get("unknown")).toBeNull();
-  await expect(store.setBank("unknown", "beacon")).rejects.toThrow("Payment not found");
+  await expect(store.setBank("unknown", beacon)).rejects.toThrow("Payment not found");
   await expect(store.setStatus("unknown", "paid")).rejects.toThrow("Payment not found");
   await expect(store.setDemoOutcome("unknown", "paid")).rejects.toThrow("Payment not found");
 });
@@ -42,12 +44,12 @@ test("keeps the first payment when the same ID is saved again", async () => {
 
 test("saves the bank and the demo outcome without touching the rest", async () => {
   const { store, payment } = await storeWithPayment();
-  await store.setBank(payment.id, "beacon");
+  await store.setBank(payment.id, beacon);
   await store.setDemoOutcome(payment.id, "declined");
 
   expect(await store.get(payment.id)).toEqual({
     ...payment,
-    bankId: "beacon",
+    bank: beacon,
     demoOutcome: "declined",
   });
 });

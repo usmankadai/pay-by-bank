@@ -10,7 +10,7 @@ test("takes the amount from the product and starts as created", () => {
     productId: "walnut-desk-lamp",
     amountPence: 6400,
     payee: "Lumen House Ltd",
-    bankId: null,
+    bank: null,
     status: "created",
     demoOutcome: null,
   });
