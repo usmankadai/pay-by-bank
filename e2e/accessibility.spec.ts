@@ -23,6 +23,13 @@ const screens: { title: string; open: (page: Page) => Promise<unknown> }[] = [
   { title: "Payment declined", open: (page) => goToResult(page, "Decline it") },
   { title: "Payment cancelled", open: (page) => goToResult(page, "Cancel") },
   { title: "Time ran out", open: (page) => goToResult(page, "Let it time out") },
+  {
+    title: "Payments",
+    open: async (page) => {
+      await goToResult(page, "Keep it pending");
+      await page.goto("/shop/payments");
+    },
+  },
   { title: "Order not found", open: (page) => page.goto("/pay/unknown") },
   { title: "Page not found", open: (page) => page.goto("/unknown") },
 ];

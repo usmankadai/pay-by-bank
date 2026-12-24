@@ -1,0 +1,41 @@
+.filters {
+  // Two by two on a phone, and one line when there is room.
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xs);
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--field);
+  box-shadow: var(--field-shadow);
+
+  @media (min-width: 32rem) {
+    display: inline-flex;
+  }
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border-radius: 13px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &[aria-current] {
+    background: var(--selected);
+    box-shadow: var(--selected-shadow);
+    color: var(--selected-text);
+
+    // High contrast mode removes backgrounds, so draw an edge instead.
+    @media (forced-colors: active) {
+      border: 2px solid;
+    }
+  }
+}
