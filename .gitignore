@@ -12,3 +12,6 @@ next-env.d.ts
 # Secrets: only the example file is ever committed
 .env*
 !.env.example
+
+# My own setup for coding agents. The shared instructions are in AGENTS.md.
+CLAUDE.md
