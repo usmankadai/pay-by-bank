@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.next/
+storybook-static/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Secrets: only the example file is ever committed
+.env*
+!.env.example
