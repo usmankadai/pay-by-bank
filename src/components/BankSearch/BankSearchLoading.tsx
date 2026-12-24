@@ -1,10 +1,12 @@
+import { Spinner } from "@/components/Spinner/Spinner";
 import styles from "./BankSearch.module.scss";
 
 export function BankSearchLoading() {
   return (
     <div className={styles.search}>
       <div className={styles.emptyField} />
-      <p role="status" className={styles.heading}>
+      <p role="status" className={`${styles.heading} ${styles.loading}`}>
+        <Spinner />
         Loading banks
       </p>
       <div aria-hidden="true" className={styles.list}>

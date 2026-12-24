@@ -99,7 +99,9 @@ export const Loading: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("status")).toHaveTextContent("Loading banks");
+    const status = canvas.getByRole("status");
+    await expect(status).toHaveTextContent("Loading banks");
+    await expect(status.querySelector("span")!.getAnimations()).toHaveLength(1);
     await expect(canvas.queryByRole("button")).toBeNull();
   },
 };

@@ -1,0 +1,29 @@
+// A ring with one brighter part. It is as tall as the text beside it.
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+  border: 2px solid var(--line);
+  border-top-color: currentcolor;
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+
+  // Fades gently instead of turning, for visitors who ask for less motion.
+  @media (prefers-reduced-motion: reduce) {
+    border-color: currentcolor;
+    animation: fade 2s ease-in-out infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes fade {
+  50% {
+    opacity: 0.35;
+  }
+}

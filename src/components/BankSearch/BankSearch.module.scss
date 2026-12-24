@@ -81,6 +81,12 @@
 }
 
 // Shown while the banks are loading.
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .emptyField {
   height: 50px;
   border: 1px solid var(--line);
@@ -90,6 +96,6 @@
 .emptyTile {
   height: 74px;
   border-radius: var(--radius-button);
-  background: var(--secondary);
-  opacity: 0.5;
+  background: var(--line);
+  opacity: 0.6;
 }
