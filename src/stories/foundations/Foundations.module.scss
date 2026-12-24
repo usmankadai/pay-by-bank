@@ -1,0 +1,58 @@
+.page {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-l);
+
+  h1,
+  p {
+    margin: 0;
+  }
+
+  > p {
+    max-width: 40rem;
+    color: var(--text-soft);
+  }
+}
+
+// Each row is an example, what it is for, and its token.
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: var(--space-xs) var(--space-xl);
+    align-items: center;
+    padding: var(--space-l) 0;
+    border-top: 1px solid var(--line);
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 5fr 4fr 4fr;
+    }
+  }
+
+  code {
+    color: var(--text-muted);
+    font-size: var(--font-size-note);
+  }
+}
+
+.bar {
+  height: 1.5rem;
+  background: var(--link);
+}
+
+.corner {
+  width: 6rem;
+  height: 4rem;
+  border: 2px solid var(--link);
+}
+
+.controls {
+  display: grid;
+  gap: var(--space-l);
+  max-width: 24rem;
+}

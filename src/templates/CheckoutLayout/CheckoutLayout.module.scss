@@ -15,7 +15,7 @@
   flex-direction: column;
   flex-grow: 1;
   margin-top: -30px;
-  padding: 1.625rem 1.5rem 1.25rem;
+  padding: 1.625rem var(--space-xl) 1.25rem;
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--sheet);
   box-shadow: var(--sheet-shadow);
@@ -23,7 +23,7 @@
   @media (min-width: 48rem) {
     justify-content: center;
     margin-top: 0;
-    padding: 1.5rem clamp(0.5rem, 5vw, 4.5rem);
+    padding: var(--space-xl) clamp(0.5rem, 5vw, 4.5rem);
     border-radius: 0;
     background: none;
     box-shadow: none;
@@ -42,7 +42,7 @@
   @media (min-width: 48rem) {
     flex-grow: 0;
     max-width: 37rem;
-    padding: 1.5rem;
+    padding: var(--space-xl);
   }
 }
 
@@ -63,7 +63,7 @@
 
     .step {
       margin-top: 0;
-      padding-top: 1.5rem;
+      padding-top: var(--space-xl);
       border-radius: 0;
       background: none;
       box-shadow: none;
@@ -94,7 +94,7 @@
     .step {
       margin-top: var(--result-top);
       padding-top: 0;
-      padding-bottom: 1.5rem;
+      padding-bottom: var(--space-xl);
       border-radius: 0;
       background: none;
       box-shadow: none;

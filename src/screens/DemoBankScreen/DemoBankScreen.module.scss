@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 1.5rem 1.5rem 4.75rem;
+  padding: var(--space-xl) var(--space-xl) 4.75rem;
   // Starts with only 30% of the lighter colour, so white text is easy to read all
   // the way across. demoBanks.test.ts checks this for every bank.
   background: linear-gradient(
@@ -37,7 +37,7 @@
 
 .test {
   flex: none;
-  font-size: 0.9375rem;
+  font-size: var(--font-size-small);
   font-weight: 600;
 }
 
@@ -45,7 +45,7 @@
   position: relative;
   display: grid;
   gap: 0.875rem;
-  margin: -54px 1rem 0;
+  margin: -54px var(--space-l) 0;
   padding: 1.375rem 1.25rem;
   border-radius: var(--radius-card);
   background: var(--card);
@@ -57,7 +57,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.5rem 0.75rem;
+  gap: var(--space-s) var(--space-m);
   margin: 0;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .payee {
-  font-size: 0.9375rem;
+  font-size: var(--font-size-small);
 
   > span {
     display: block;
@@ -88,7 +88,7 @@
   box-shadow: var(--bank-button-shadow);
   color: var(--on-bank-icon);
   font: inherit;
-  font-size: 1.0625rem;
+  font-size: var(--font-size-large);
   font-weight: 700;
   cursor: pointer;
 
@@ -107,11 +107,11 @@
 }
 
 .problems {
-  padding: 1.375rem 1.5rem 0;
+  padding: 1.375rem var(--space-xl) 0;
 
   h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1rem;
+    margin: 0 0 var(--space-s);
+    font-size: var(--font-size-body);
     font-weight: 700;
   }
 }
@@ -122,7 +122,7 @@
   gap: 13px;
   width: 100%;
   min-height: 60px;
-  padding: 0.5rem 0;
+  padding: var(--space-s) 0;
   border: 0;
   border-bottom: 1px solid var(--line);
   background: none;
@@ -152,10 +152,10 @@
 .note {
   display: block;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-note);
 }
 
 .notice {
   margin-top: auto;
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1.25rem var(--space-xl) var(--space-xl);
 }

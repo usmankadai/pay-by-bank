@@ -1,5 +1,5 @@
 .banks {
-  margin-top: 1rem;
+  margin-top: var(--space-l);
 }
 
 .unavailable {
@@ -19,5 +19,5 @@
 
 .notice {
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: var(--space-xl);
 }

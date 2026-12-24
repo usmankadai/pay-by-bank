@@ -6,7 +6,7 @@
   border-radius: 11px;
   box-shadow: var(--status-shadow);
   color: var(--on-status);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-small);
   font-weight: 700;
   white-space: nowrap;
 }

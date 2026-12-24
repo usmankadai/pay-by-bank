@@ -41,9 +41,9 @@
 }
 
 .heading {
-  margin: 1rem 0 0.625rem;
+  margin: var(--space-l) 0 0.625rem;
   color: var(--text-muted);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-small);
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: normal;
@@ -86,7 +86,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-l);
   // As tall as the search box and three rows of banks, so the panel stays the
   // same size when the demo banks arrive.
   min-height: 344px;

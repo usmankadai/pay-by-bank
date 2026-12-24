@@ -44,7 +44,9 @@ const preview: Preview = {
   parameters: {
     options: {
       // From the smallest pieces to whole screens.
-      storySort: { order: ["Foundations", "Components", "Blocks", "Templates", "Screens"] },
+      storySort: {
+        order: ["Foundations", "Guidelines", "Components", "Blocks", "Templates", "Screens"],
+      },
     },
     viewport: {
       options: {

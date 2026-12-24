@@ -1,9 +1,9 @@
 .button {
-  padding: 0.5rem 1.625rem;
+  padding: var(--space-s) 1.625rem;
   border: 0;
   border-radius: var(--radius-button);
   font: inherit;
-  font-size: 1.0625rem;
+  font-size: var(--font-size-large);
   line-height: 1.25;
   cursor: pointer;
 

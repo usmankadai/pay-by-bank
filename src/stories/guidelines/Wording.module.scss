@@ -1,0 +1,108 @@
+.page {
+  display: grid;
+  gap: var(--space-xl);
+  // Lets the tables scroll instead of stretching the page.
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-l) 3rem;
+
+  h1,
+  h2,
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: var(--font-size-title);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
+
+.intro {
+  max-width: 40rem;
+  color: var(--text-soft);
+  font-size: var(--font-size-large);
+}
+
+.rules {
+  display: grid;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    display: grid;
+    gap: var(--space-m);
+    padding: var(--space-xl);
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+  }
+
+  p {
+    max-width: 42rem;
+    color: var(--text-soft);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-l) var(--space-xl);
+    margin-top: var(--space-xs);
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-bottom: var(--space-xs);
+    font-weight: 700;
+  }
+}
+
+.say dt {
+  color: var(--status-paid-text);
+}
+
+.avoid dt {
+  color: var(--status-declined-text);
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+}
+
+.scroll {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    min-width: 7rem;
+    padding: var(--space-m) var(--space-l) var(--space-m) 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+  }
+}
