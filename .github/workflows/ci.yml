@@ -44,7 +44,9 @@ jobs:
       - run: pnpm test:unit
       - run: pnpm build
 
-      # The Storybook tests open every story in this browser.
+      # The Storybook and end-to-end tests both use this browser.
       - run: pnpm exec playwright install --with-deps --only-shell chromium
+      # These go through the site that was built above.
+      - run: pnpm test:e2e
       - run: pnpm test:storybook
       - run: pnpm build-storybook
