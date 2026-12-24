@@ -7,6 +7,8 @@ export default defineConfig({
     projects: [
       {
         // Plain functions, so no browser is needed.
+        // Lets tests use the "@/" shortcut from tsconfig.json.
+        resolve: { tsconfigPaths: true },
         test: {
           name: "unit",
           include: ["src/**/*.test.ts"],
