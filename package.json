@@ -10,12 +10,14 @@
     "typecheck": "next typegen && tsc --noEmit",
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build",
+    "db:setup": "node --env-file-if-exists=.env.local database/setup.mjs",
     "test:unit": "vitest run --project=unit",
     "test:storybook": "vitest run --project=storybook",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "^4.6.7"
@@ -27,6 +29,7 @@
     "@storybook/addon-vitest": "^11.1.0",
     "@storybook/nextjs-vite": "^11.1.0",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/browser-playwright": "^5.1.2",

@@ -27,6 +27,11 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     // Always demo mode, even if you have Yapily keys in .env.local.
-    env: { YAPILY_APPLICATION_ID: "", YAPILY_APPLICATION_SECRET: "" },
+    env: {
+      YAPILY_APPLICATION_ID: "",
+      YAPILY_APPLICATION_SECRET: "",
+      // Never your own database. Without a test database, payments stay in memory.
+      DATABASE_URL: process.env.TEST_DATABASE_URL ?? "",
+    },
   },
 });
