@@ -1,0 +1,62 @@
+// The two sets of colours. Each is a mixin, so globals.scss can use the same
+// values for "the visitor's system setting" and "the visitor chose this theme".
+
+@mixin dark {
+  color-scheme: dark;
+
+  --bg: #0f1a34;
+  --text: #f3f6ff;
+  --text-soft: #dbe3f6;
+  --text-muted: #b1bfdc;
+  --link: #ffe0ae;
+  --line: rgb(190 206 240 / 18%);
+  --focus: #ffe0ae;
+
+  --card: linear-gradient(180deg, #1f2d50, #18233f);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 18px 40px rgb(3 8 22 / 45%);
+  --field: #0b1429;
+  --field-border: #60719a;
+
+  --primary: linear-gradient(180deg, #fff4df, #f6d6a3);
+  --primary-text: #1b1408;
+  --primary-shadow: 0 2px 0 #b78a4f, 0 14px 30px rgb(255 186 104 / 22%);
+  --secondary: linear-gradient(180deg, #2b3d66, #1f2e51);
+  --secondary-shadow: 0 2px 0 #0a1226, 0 10px 22px rgb(3 8 22 / 45%);
+
+  --status-paid-text: #6fdca6;
+  --status-pending-text: #ffc871;
+  --status-declined-text: #ff9d94;
+  --status-cancelled-text: #c3cee6;
+  --status-expired-text: #cbb3ff;
+  --status-checking-text: #92c5ff;
+}
+
+@mixin light {
+  color-scheme: light;
+
+  --bg: #eef1f7;
+  --text: #14203d;
+  --text-soft: #33415f;
+  --text-muted: #52607d;
+  --link: #1f3f8f;
+  --line: rgb(20 32 61 / 13%);
+  --focus: #1f3f8f;
+
+  --card: #ffffff;
+  --card-shadow: inset 0 0 0 1px rgb(20 32 61 / 6%), 0 14px 32px rgb(30 46 84 / 12%);
+  --field: #ffffff;
+  --field-border: #7c89a6;
+
+  --primary: linear-gradient(180deg, #2b4176, #17264d);
+  --primary-text: #ffffff;
+  --primary-shadow: 0 2px 0 #0b1530, 0 14px 28px rgb(30 46 84 / 26%);
+  --secondary: linear-gradient(180deg, #ffffff, #f4f6fb);
+  --secondary-shadow: 0 0 0 1px rgb(20 32 61 / 9%), 0 2px 0 #ccd4e4, 0 10px 20px rgb(30 46 84 / 10%);
+
+  --status-paid-text: #17683f;
+  --status-pending-text: #8a5200;
+  --status-declined-text: #a8271f;
+  --status-cancelled-text: #43506b;
+  --status-expired-text: #573c9c;
+  --status-checking-text: #1c5296;
+}

@@ -1,3 +1,38 @@
+@use "themes";
+
+// Dark is the default. Visitors whose system prefers light get light.
+// Setting data-theme on <html> overrides both.
+:root {
+  @include themes.dark;
+
+  // These stay the same in both themes.
+  --status-paid: #6fdca6;
+  --status-pending: #ffc871;
+  --status-declined: #ff9d94;
+  --status-cancelled: #c3cee6;
+  --status-expired: #cbb3ff;
+  --status-checking: #92c5ff;
+  --on-status: #101a33;
+
+  --radius-button: 16px;
+  --radius-card: 22px;
+  --radius-sheet: 28px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    @include themes.light;
+  }
+}
+
+[data-theme="dark"] {
+  @include themes.dark;
+}
+
+[data-theme="light"] {
+  @include themes.light;
+}
+
 *,
 *::before,
 *::after {
@@ -6,6 +41,24 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-figtree), system-ui, sans-serif;
   line-height: 1.45;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
