@@ -1,8 +1,8 @@
 import type { Payment } from "./payment";
 import type { PaymentStatus, ResultStatus } from "./status";
 
-// Where payments are saved. The rest of the app only knows about this, so the
-// database can be added later without changing any screen.
+// Where payments are saved: in PostgreSQL, or in memory when there is no database.
+// The rest of the app only knows about this, and never which one it is.
 //
 // The "set" functions return the payment as it is after the change. Everything but
 // "get" and "createOnce" throws an error if there is no such payment.

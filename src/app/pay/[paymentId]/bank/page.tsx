@@ -13,8 +13,12 @@ import { saveBank } from "./actions";
 
 export const generateMetadata = stepTitle("Choose your bank");
 
-export default async function BankPage({ params }: PageProps<"/pay/[paymentId]/bank">) {
+export default async function BankPage({
+  params,
+  searchParams,
+}: PageProps<"/pay/[paymentId]/bank">) {
   const { paymentId } = await params;
+  const { wait } = await searchParams;
   const payment = await paymentStore.get(paymentId);
   if (!payment) notFound();
 
@@ -23,11 +27,28 @@ export default async function BankPage({ params }: PageProps<"/pay/[paymentId]/b
 
   return (
     <ChooseBankScreen product={walnutDeskLamp} order={payment} mode={mode}>
-      {/* Shows the page straight away, and the banks when they arrive. */}
-      <Suspense fallback={<BankSearchLoading />}>
+      {wait ? (
         <Banks paymentId={payment.id} />
-      </Suspense>
+      ) : (
+        // Shows the page straight away, and the banks when they arrive.
+        <Suspense fallback={<Loading />}>
+          <Banks paymentId={payment.id} />
+        </Suspense>
+      )}
     </ChooseBankScreen>
+  );
+}
+
+// The browser needs JavaScript to swap the banks in when they arrive. Without it,
+// this opens the page again with "?wait=1", which only answers once it has them.
+function Loading() {
+  return (
+    <>
+      <BankSearchLoading />
+      <noscript>
+        <meta httpEquiv="refresh" content="0; url=?wait=1" />
+      </noscript>
+    </>
   );
 }
 
