@@ -86,3 +86,18 @@
     }
   }
 }
+
+.result {
+  @media (max-width: 47.99rem) {
+    position: relative;
+
+    .step {
+      margin-top: var(--result-top);
+      padding-top: 0;
+      padding-bottom: 1.5rem;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+}

@@ -14,13 +14,17 @@ type OrderPhotoProps = {
   light: "on" | "dim" | "off";
   // Left out on the product page, because there is no order yet.
   order?: Order;
+  // Leaves out the words on a phone, where the result page says them itself.
+  photoOnly?: boolean;
 };
 
 // The lamp with the shop's name on it. Beside the current step on a laptop, and
 // above it on a phone.
-export function OrderPhoto({ product, light, order }: OrderPhotoProps) {
+export function OrderPhoto({ product, light, order, photoOnly = false }: OrderPhotoProps) {
   return (
-    <header className={`${styles.photo} ${order ? styles.withOrder : ""}`}>
+    <header
+      className={`${styles.photo} ${order ? styles.withOrder : ""} ${photoOnly ? styles.photoOnly : ""}`}
+    >
       <div className={styles.lamp}>
         <LampPhoto
           images={product.images}

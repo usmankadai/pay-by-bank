@@ -27,6 +27,10 @@
   );
   --photo-shade-top: linear-gradient(180deg, rgb(10 18 40 / 55%), rgb(10 18 40 / 0%) 26%);
 
+  // How far down a phone the result page starts. Less on a short phone.
+  --result-top: clamp(6.5rem, 20svh, 168px);
+  --result-icon-shadow: inset 0 1px 0 rgb(255 255 255 / 60%), 0 12px 28px rgb(3 8 22 / 55%);
+
   --thumbnail-shadow: 0 8px 20px rgb(3 8 22 / 55%);
 
   --on-bank-icon: #ffffff;

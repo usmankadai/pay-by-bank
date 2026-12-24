@@ -1,29 +1,35 @@
 import { notFound, redirect } from "next/navigation";
-import { StatusBadge } from "@/components/StatusBadge/StatusBadge";
-import { StepHeading } from "@/components/StepHeading/StepHeading";
 import { walnutDeskLamp } from "@/config/products";
 import { paymentStore } from "@/payments/currentStore";
-import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
+import { resultContent } from "@/screens/ResultScreen/resultContent";
+import { ResultScreen } from "@/screens/ResultScreen/ResultScreen";
+import { changeBank, checkAgain, payAgain, startDemoAgain } from "./actions";
 import { stepTitle } from "./stepTitle";
 
-export const generateMetadata = stepTitle("Your payment");
+export const generateMetadata = stepTitle(({ status, amountPence, bank }) =>
+  status === "created" || !bank
+    ? "Your payment"
+    : resultContent(status, { amountPence, bankName: bank.name }).heading,
+);
 
-// A stand-in until the six results are built. It shows that the status was saved.
 export default async function ResultPage({ params }: PageProps<"/pay/[paymentId]">) {
   const { paymentId } = await params;
   const payment = await paymentStore.get(paymentId);
   if (!payment) notFound();
 
   // Nothing has been approved yet, so carry on with the payment.
-  if (payment.status === "created") redirect(`/pay/${payment.id}/review`);
+  if (payment.status === "created" || !payment.bank) redirect(`/pay/${payment.id}/review`);
 
   return (
-    <CheckoutLayout product={walnutDeskLamp} light="dim" order={payment}>
-      <StepHeading>Your payment</StepHeading>
-      <p>
-        <StatusBadge status={payment.status} />
-      </p>
-      <p>This page is not built yet.</p>
-    </CheckoutLayout>
+    <ResultScreen
+      product={walnutDeskLamp}
+      payment={payment}
+      status={payment.status}
+      bankName={payment.bank.name}
+      onTryAgain={payAgain.bind(null, payment.id)}
+      onUseDifferentBank={changeBank.bind(null, payment.id)}
+      onCheckAgain={checkAgain.bind(null, payment.id)}
+      onStartOver={startDemoAgain}
+    />
   );
 }

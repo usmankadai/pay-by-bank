@@ -106,3 +106,23 @@
     display: block;
   }
 }
+
+// The result page starts over the bottom of this photo. In the dark theme the
+// photo fades into the page. In the light theme it has a clear edge.
+.photoOnly {
+  @media (max-width: 47.99rem) {
+    --photo-position: var(--result-photo-position);
+
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--result-top) + var(--result-overlap));
+
+    .row {
+      display: none;
+    }
+
+    .lamp::after {
+      background: var(--result-photo-shade);
+    }
+  }
+}
