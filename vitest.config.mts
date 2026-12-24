@@ -6,6 +6,13 @@ export default defineConfig({
   test: {
     projects: [
       {
+        // Plain functions, so no browser is needed.
+        test: {
+          name: "unit",
+          include: ["src/**/*.test.ts"],
+        },
+      },
+      {
         // Opens every story in a real browser and runs its accessibility checks.
         plugins: [storybookTest({ configDir: ".storybook" })],
         test: {
