@@ -30,6 +30,8 @@ const gradients = [
   { token: "--sheet", text: textColours.map(({ token }) => token) },
   { token: "--primary", text: ["--primary-text"] },
   { token: "--secondary", text: ["--text"] },
+  { token: "--selected", text: ["--selected-text"] },
+  { token: "--shop-glow", text: ["--text", "--text-soft", "--text-muted"] },
 ];
 
 // Reads the solid colours out of a gradient token.

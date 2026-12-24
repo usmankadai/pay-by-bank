@@ -40,6 +40,10 @@ export function createMemoryPaymentStore(): PaymentStore {
       return structuredClone(payments.get(id) ?? null);
     },
 
+    async getMany(ids) {
+      return structuredClone([...payments.values()].filter(({ id }) => ids.includes(id)));
+    },
+
     async setBank(id, bank) {
       return change(id, { bank });
     },

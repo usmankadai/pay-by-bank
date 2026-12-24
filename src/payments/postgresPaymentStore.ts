@@ -64,6 +64,11 @@ export function createPostgresPaymentStore(pool: Pool): PaymentStore {
   return {
     get,
 
+    async getMany(ids) {
+      const { rows } = await pool.query<Row>("select * from payments where id = any($1)", [ids]);
+      return rows.map(toPayment);
+    },
+
     async createOnce(payment) {
       await pool.query(
         `insert into payments (

@@ -45,6 +45,17 @@ describe.each([
     expect(await store.get(payment.id)).toEqual(payment);
   });
 
+  test("gives back several payments, and leaves out any it does not know", async () => {
+    const { store, payment } = await storeWithPayment();
+    const second = await store.createOnce(newPayment(walnutDeskLamp, randomUUID()));
+    await store.createOnce(newPayment(walnutDeskLamp, randomUUID()));
+
+    const found = await store.getMany([second.id, "unknown", payment.id]);
+    expect(found).toHaveLength(2);
+    expect(found).toEqual(expect.arrayContaining([payment, second]));
+    expect(await store.getMany([])).toEqual([]);
+  });
+
   test("has nothing for an ID it does not know", async () => {
     const { store } = await storeWithPayment();
     expect(await store.get("unknown")).toBeNull();

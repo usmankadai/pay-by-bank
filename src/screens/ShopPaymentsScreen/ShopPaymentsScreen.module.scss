@@ -1,0 +1,39 @@
+.heading {
+  margin: 0;
+  font-size: var(--font-size-title);
+
+  @media (min-width: 48rem) {
+    font-size: 2.75rem;
+  }
+}
+
+.summary {
+  margin: var(--space-xs) 0 var(--space-xl);
+  color: var(--text-soft);
+  font-size: var(--font-size-large);
+}
+
+.payments {
+  margin-top: 1.375rem;
+}
+
+.nothing,
+.empty {
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.nothing {
+  margin: 0;
+}
+
+.empty {
+  max-width: 34rem;
+  margin-top: var(--space-xl);
+
+  p {
+    margin: 0 0 var(--space-xl);
+  }
+}

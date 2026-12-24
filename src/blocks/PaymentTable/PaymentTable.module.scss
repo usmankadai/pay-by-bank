@@ -1,0 +1,97 @@
+.table {
+  width: 100%;
+  padding: 0 var(--space-m);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  border-spacing: 0;
+
+  th,
+  td {
+    padding: 0.8125rem 0.875rem;
+    text-align: left;
+  }
+}
+
+.head th {
+  color: var(--text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+.row > * {
+  border-top: 1px solid var(--line);
+}
+
+.reference,
+.urgent {
+  font-weight: 700;
+}
+
+.table .amount {
+  padding-right: 2.5rem;
+  text-align: right;
+}
+
+.row .amount {
+  font-weight: 700;
+}
+
+.started {
+  white-space: nowrap;
+}
+
+.bank {
+  display: flex;
+  gap: var(--space-m);
+  align-items: center;
+}
+
+// Each payment becomes a block with two columns and three lines.
+@media (max-width: 59.99rem) {
+  .table {
+    display: block;
+    padding: 0 var(--space-l);
+
+    tbody {
+      display: block;
+    }
+
+    th,
+    td,
+    .amount {
+      padding: 0;
+    }
+  }
+
+  // Out of sight, but still there for screen readers.
+  .head {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-m) var(--space-l);
+    align-items: center;
+    padding: var(--space-l) 0;
+
+    & + & {
+      border-top: 1px solid var(--line);
+    }
+
+    > * {
+      border: 0;
+    }
+
+    .started,
+    .todo,
+    .urgent {
+      text-align: right;
+    }
+  }
+}
