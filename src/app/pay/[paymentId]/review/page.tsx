@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { StepHeading } from "@/components/StepHeading/StepHeading";
 import { walnutDeskLamp } from "@/config/products";
 import { paymentStore } from "@/payments/currentStore";
 import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
+import { stepTitle } from "../stepTitle";
 
-export const metadata: Metadata = { title: "Check your payment" };
+export const generateMetadata = stepTitle("Check your payment");
 
 // A stand-in until this step is built. It shows that the bank was saved.
 export default async function ReviewPage({ params }: PageProps<"/pay/[paymentId]/review">) {

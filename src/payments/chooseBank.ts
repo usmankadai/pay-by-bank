@@ -5,15 +5,29 @@ import type { PaymentStore } from "./paymentStore";
 
 const formSchema = z.object({ bankId: z.string().min(1).max(100) });
 
-// Gives null when the banks cannot be reached, so the page can say so.
+// How long to wait for the list of banks before telling the customer.
+const longestWait = 10_000;
+
+// Gives null when the banks cannot be shown, so the page can say so. That means
+// the provider had an error, took too long, or sent an empty list.
 export async function loadBanks(provider: PaymentProvider): Promise<Bank[] | null> {
+  let timer: NodeJS.Timeout | undefined;
+  const tooLong = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Took too long")), longestWait);
+  });
+
   try {
-    return await provider.listBanks();
+    // Whichever finishes first wins.
+    const banks = await Promise.race([provider.listBanks(), tooLong]);
+    if (banks.length > 0) return banks;
   } catch {
     // The error itself is not logged, in case it holds a key or account details.
-    console.error("Could not load the list of banks");
-    return null;
+  } finally {
+    clearTimeout(timer);
   }
+
+  console.error("Could not load the list of banks");
+  return null;
 }
 
 // Saves the customer's bank and returns the address of the page to show next.
