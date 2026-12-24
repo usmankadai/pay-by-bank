@@ -76,8 +76,15 @@
   }
 }
 
+// Always one line, at the bottom where the photo is darkest. If the price moved
+// up, it would sit on the lit lampshade and be unreadable.
+.details {
+  flex-wrap: nowrap;
+}
+
 .amount {
-  font-size: 3.125rem;
+  // Shrinks a little on the smallest phones.
+  font-size: clamp(2.25rem, 12.8vw, 3.125rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -89,10 +96,7 @@
 
 .product {
   font-weight: 500;
-
-  @media (min-width: 48rem) {
-    text-align: right;
-  }
+  text-align: right;
 }
 
 .delivery {

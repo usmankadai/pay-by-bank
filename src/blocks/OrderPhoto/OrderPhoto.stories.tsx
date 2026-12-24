@@ -33,6 +33,17 @@ export const WithAnOrder: Story = {
   },
 };
 
+export const SmallPhone: Story = {
+  globals: { viewport: { value: "smallPhone" } },
+  args: { order: { reference: "LH-204816", amountPence: 6400 } },
+  play: async ({ canvas, canvasElement }) => {
+    // The price stays in the dark strip at the bottom, clear of the lit lamp.
+    const photo = canvasElement.querySelector("header")!.getBoundingClientRect();
+    const price = canvas.getByText("£64.00").getBoundingClientRect();
+    await expect(photo.bottom - price.bottom).toBeLessThan(60);
+  },
+};
+
 export const LongDetails: Story = {
   globals: { viewport: { value: "smallPhone" } },
   args: {

@@ -1,21 +1,40 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
+import { BankSearch } from "@/components/BankSearch/BankSearch";
+import { BankSearchLoading } from "@/components/BankSearch/BankSearchLoading";
 import { walnutDeskLamp } from "@/config/products";
+import { loadBanks } from "@/payments/chooseBank";
+import { paymentProvider } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
-import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
+import { BanksUnavailable } from "@/screens/ChooseBankScreen/BanksUnavailable";
+import { ChooseBankScreen } from "@/screens/ChooseBankScreen/ChooseBankScreen";
+import { saveBank } from "./actions";
 
 export const metadata: Metadata = { title: "Choose your bank" };
 
-// A stand-in until the bank list is built. It shows that the payment was saved.
 export default async function BankPage({ params }: PageProps<"/pay/[paymentId]/bank">) {
   const { paymentId } = await params;
   const payment = await paymentStore.get(paymentId);
   if (!payment) notFound();
 
+  // The bank already has this payment, so show how it went instead.
+  if (payment.status !== "created") redirect(`/pay/${payment.id}`);
+
   return (
-    <CheckoutLayout product={walnutDeskLamp} light="on" order={payment}>
-      <h1>Choose your bank</h1>
-      <p>This step is not built yet.</p>
-    </CheckoutLayout>
+    <ChooseBankScreen product={walnutDeskLamp} order={payment}>
+      {/* Shows the page straight away, and the banks when they arrive. */}
+      <Suspense fallback={<BankSearchLoading />}>
+        <Banks paymentId={payment.id} />
+      </Suspense>
+    </ChooseBankScreen>
   );
+}
+
+async function Banks({ paymentId }: { paymentId: string }) {
+  const banks = await loadBanks(paymentProvider);
+  if (!banks) return <BanksUnavailable />;
+
+  // bind fills in the payment ID, so the form only needs to send the bank.
+  return <BankSearch banks={banks} onChoose={saveBank.bind(null, paymentId)} />;
 }

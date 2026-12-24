@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn } from "storybook/test";
 import { demoBanks } from "@/config/demoBanks";
 import { BankSearch } from "./BankSearch";
+import { BankSearchLoading } from "./BankSearchLoading";
 
 const meta = {
   title: "Components/BankSearch",
@@ -32,12 +33,14 @@ export const Default: Story = {
     await expect(word.offsetHeight).toBeLessThan(25);
 
     await userEvent.click(canvas.getByRole("button", { name: "Kestrel Bank" }));
-    await expect(args.onChoose).toHaveBeenCalledExactlyOnceWith("kestrel-bank");
+    await expect(args.onChoose).toHaveBeenCalledTimes(1);
+    const form = (args.onChoose as ReturnType<typeof fn>).mock.calls[0]![0] as FormData;
+    await expect([...form.entries()]).toEqual([["bankId", "kestrel-bank"]]);
   },
 };
 
 export const Searching: Story = {
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, args }) => {
     const input = canvas.getByRole("searchbox", { name: "Search banks" });
 
     // Capital letters and extra spaces make no difference.
@@ -54,6 +57,10 @@ export const Searching: Story = {
     await userEvent.type(input, "harb");
     await expect(canvas.getAllByRole("button")).toHaveLength(1);
     await expect(canvas.getByRole("status")).toHaveTextContent("1 bank found");
+
+    // Enter must not choose a bank for them.
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onChoose).not.toHaveBeenCalled();
   },
 };
 
@@ -81,5 +88,18 @@ export const NarrowPhone: Story = {
   play: async ({ canvas }) => {
     const lefts = canvas.getAllByRole("button").map((tile) => tile.getBoundingClientRect().left);
     await expect(new Set(lefts).size).toBe(1);
+  },
+};
+
+// Takes up the same space as the real list, so nothing jumps when it arrives.
+export const Loading: Story = {
+  render: () => (
+    <div style={{ maxWidth: "342px" }}>
+      <BankSearchLoading />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("status")).toHaveTextContent("Loading banks");
+    await expect(canvas.queryByRole("button")).toBeNull();
   },
 };
