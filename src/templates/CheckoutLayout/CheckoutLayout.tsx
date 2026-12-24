@@ -10,7 +10,8 @@ type CheckoutLayoutProps = {
   // "sheet" puts the step on a panel, over the photo on a phone.
   // "plain" has no panel, and no photo on a phone. For steps with a lot to read.
   // "full" is like plain, but the step fills all the space it is given.
-  variant?: "sheet" | "plain" | "full";
+  // "result" is like plain, but starts over the bottom of a small photo on a phone.
+  variant?: "sheet" | "plain" | "full" | "result";
   // The current step.
   children: ReactNode;
 };
@@ -22,7 +23,7 @@ export function CheckoutLayout({ children, variant = "sheet", ...photo }: Checko
 
   return (
     <div className={`${styles.layout} ${variant === "sheet" ? "" : styles[variant]}`}>
-      <OrderPhoto {...photo} />
+      <OrderPhoto {...photo} photoOnly={variant === "result"} />
       <main className={styles.step}>
         <div className={`${styles.content} ${hasPanel ? styles.panel : ""}`}>{children}</div>
       </main>

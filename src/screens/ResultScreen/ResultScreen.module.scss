@@ -1,0 +1,58 @@
+.result {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 1rem;
+}
+
+@each $status in paid, pending, checking, declined, cancelled, expired {
+  .#{$status} {
+    --result-colour: var(--status-#{$status});
+    --result-text: var(--status-#{$status}-text);
+  }
+}
+
+.top {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 0.25rem;
+  padding: 4px;
+  border-radius: 20px;
+  background: var(--result-colour);
+  box-shadow: var(--result-icon-shadow);
+  color: var(--on-status);
+
+  // High contrast mode removes the background, so draw an edge instead.
+  @media (forced-colors: active) {
+    border: 1px solid;
+  }
+}
+
+.keyLine {
+  margin: 0;
+  color: var(--result-text);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.message {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  // Sits at the bottom of a phone screen, near the thumb.
+  margin-top: auto;
+
+  form {
+    display: grid;
+    gap: 0.75rem;
+  }
+}

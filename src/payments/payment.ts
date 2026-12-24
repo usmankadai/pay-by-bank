@@ -19,6 +19,9 @@ export type Payment = {
   reference: string;
   // Sent to Yapily with every try of this payment, so it can only be taken once.
   idempotencyId: string;
+  // The ID of the payment to make if this one does not go through and the
+  // customer tries again. See tryAgain.ts.
+  nextPaymentId: string;
   // The name is saved too, so we can show it without asking for the list again.
   bank: { id: string; name: string } | null;
   status: PaymentStatus;
@@ -40,6 +43,7 @@ export function newPayment(product: Product, id: string): Payment {
     reference: `LH-${randomInt(100_000, 1_000_000)}`,
     // Yapily allows 35 letters and numbers. A UUID without its dashes is 32.
     idempotencyId: randomUUID().replaceAll("-", ""),
+    nextPaymentId: randomUUID(),
     bank: null,
     status: "created",
     history: [{ status: "created", at: new Date().toISOString() }],

@@ -37,6 +37,16 @@
   --step-current: #ffc871;
   --step-todo: #8798bf;
   --step-line: #4b5c86;
+
+  --result-overlap: 150px;
+  --result-photo-position: 50% 36%;
+  --result-photo-shade: linear-gradient(
+    180deg,
+    rgb(15 26 52 / 25%),
+    rgb(15 26 52 / 0%) 30%,
+    rgb(15 26 52 / 72%) 62%,
+    #0f1a34 88%
+  );
 }
 
 @mixin light {
@@ -75,4 +85,8 @@
   --step-current: #a96a00;
   --step-todo: #7c89a6;
   --step-line: #c6cfe0;
+
+  --result-overlap: 32px;
+  --result-photo-position: 50% 25%;
+  --result-photo-shade: none;
 }

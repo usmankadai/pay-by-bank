@@ -23,3 +23,5 @@ export const Default: Story = {
     await expect(heading).not.toHaveFocus();
   },
 };
+
+export const Large: Story = { args: { size: "large", children: "Payment received" } };
