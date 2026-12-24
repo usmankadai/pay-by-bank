@@ -1,17 +1,27 @@
-// A ring with one brighter part. It is as tall as the text beside it.
 .spinner {
-  display: inline-block;
-  flex: none;
-  width: 1.125em;
-  height: 1.125em;
-  border: 2px solid var(--line);
-  border-top-color: currentcolor;
-  border-radius: 50%;
-  animation: spin 900ms linear infinite;
+  width: 64px;
+  height: 64px;
+  color: var(--link);
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.track {
+  stroke: var(--line);
+}
+
+.ring {
+  // pathLength makes the whole ring 100 long, so this draws just over a quarter.
+  stroke-dasharray: 28 72;
+  transform-origin: center;
+  animation: spin 1.1s linear infinite;
 
   // Fades gently instead of turning, for visitors who ask for less motion.
   @media (prefers-reduced-motion: reduce) {
-    border-color: currentcolor;
+    stroke-dasharray: none;
     animation: fade 2s ease-in-out infinite;
   }
 }

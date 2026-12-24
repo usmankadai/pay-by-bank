@@ -91,7 +91,7 @@ export const NarrowPhone: Story = {
   },
 };
 
-// Takes up the same space as the real list, so nothing jumps when it arrives.
+// As tall as the real list, so the panel does not change size when it arrives.
 export const Loading: Story = {
   render: () => (
     <div style={{ maxWidth: "342px" }}>
@@ -99,9 +99,7 @@ export const Loading: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const status = canvas.getByRole("status");
-    await expect(status).toHaveTextContent("Loading banks");
-    await expect(status.querySelector("span")!.getAnimations()).toHaveLength(1);
+    await expect(canvas.getByRole("status")).toHaveTextContent("Loading banks");
     await expect(canvas.queryByRole("button")).toBeNull();
   },
 };

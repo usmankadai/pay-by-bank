@@ -13,14 +13,16 @@ type Story = StoryObj<typeof meta>;
 
 export const WithWords: Story = {
   render: () => (
-    <p style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+    <div style={{ display: "grid", gap: "1rem", justifyItems: "center" }}>
       <Spinner />
-      Loading banks
-    </p>
+      <p style={{ margin: 0 }}>Loading banks</p>
+    </div>
   ),
-  play: async ({ canvas }) => {
-    const spinner = canvas.getByText("Loading banks").querySelector("span")!;
+  play: async ({ canvasElement }) => {
+    const spinner = canvasElement.querySelector("svg")!;
     await expect(spinner).toHaveAttribute("aria-hidden", "true");
-    await expect(spinner.getAnimations()[0]?.playState).toBe("running");
+    // Something inside it is moving.
+    const [animation] = spinner.getAnimations({ subtree: true });
+    await expect(animation?.playState).toBe("running");
   },
 };
