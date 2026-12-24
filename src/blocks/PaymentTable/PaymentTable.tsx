@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BankIcon } from "@/components/BankIcon/BankIcon";
 import { StatusBadge } from "@/components/StatusBadge/StatusBadge";
 import { bankIcon } from "@/config/bankIcon";
@@ -44,7 +45,7 @@ export function PaymentTable({ payments, now }: PaymentTableProps) {
         {payments.map(({ id, reference, amountPence, bank, startedAt, status }) => (
           <tr key={id} role="row" className={styles.row}>
             <th role="rowheader" scope="row" className={styles.reference}>
-              {reference}
+              <Link href={`/shop/payments/${id}`}>{reference}</Link>
             </th>
             <td role="cell" className={styles.amount}>
               {formatPence(amountPence)}

@@ -47,6 +47,10 @@ test("shows nothing about the payment beyond what the shop needs", async () => {
       amountPence: 6400,
       bank: kestrel,
       startedAt: "2027-01-04T14:01:00.000Z",
+      history: [
+        { status: "created", at: "2027-01-04T14:01:00.000Z" },
+        { status: "paid", at: "2027-01-04T14:01:00.000Z" },
+      ],
       status: "paid",
     },
   ]);

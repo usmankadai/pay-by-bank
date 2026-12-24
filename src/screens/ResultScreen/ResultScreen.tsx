@@ -29,6 +29,8 @@ type ResultScreenProps = {
   // Demo mode only. Otherwise a payment that stays pending would leave the
   // visitor with no way to try anything else.
   onStartOver?: () => void | Promise<void>;
+  // The shop's page for this payment.
+  shopUrl?: string;
 };
 
 // The first button's words when no money was taken and the customer can pay again.
@@ -48,6 +50,7 @@ export function ResultScreen({
   onUseDifferentBank,
   onCheckAgain,
   onStartOver,
+  shopUrl,
 }: ResultScreenProps) {
   const amount = formatPence(payment.amountPence);
   const content = resultContent(status, { amountPence: payment.amountPence, bankName });
@@ -116,7 +119,7 @@ export function ResultScreen({
             </form>
           )}
 
-          <DemoNotice mode={mode} />
+          <DemoNotice mode={mode} shopUrl={shopUrl} />
         </div>
       </div>
     </CheckoutLayout>

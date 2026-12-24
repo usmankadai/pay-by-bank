@@ -13,8 +13,16 @@
   font-size: var(--font-size-large);
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+  align-items: center;
+  justify-content: space-between;
+}
+
 .payments {
-  margin-top: 1.375rem;
+  margin: 1.375rem 0;
 }
 
 .nothing,

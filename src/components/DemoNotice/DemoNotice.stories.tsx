@@ -18,6 +18,14 @@ export const Demo: Story = {
   },
 };
 
+export const WithShopLink: Story = {
+  args: { shopUrl: "/shop/payments/1" },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "See what the shop sees" });
+    await expect(link).toHaveAttribute("href", "/shop/payments/1");
+  },
+};
+
 export const Sandbox: Story = {
   args: { mode: "sandbox" },
   play: async ({ canvas }) => {

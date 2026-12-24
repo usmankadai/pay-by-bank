@@ -6,7 +6,12 @@ import { continueToBank, goToBankList, goToResult, goToReview } from "./journey"
 // 2.0 and 2.1.
 const rules = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
-const screens: { title: string; open: (page: Page) => Promise<unknown> }[] = [
+const screens: {
+  title: string | RegExp;
+  // Only needed when the title changes each time.
+  name?: string;
+  open: (page: Page) => Promise<unknown>;
+}[] = [
   { title: "Pay by bank demo", open: (page) => page.goto("/") },
   { title: "Choose your bank", open: goToBankList },
   { title: "Check your payment", open: goToReview },
@@ -30,6 +35,16 @@ const screens: { title: string; open: (page: Page) => Promise<unknown> }[] = [
       await page.goto("/shop/payments");
     },
   },
+  {
+    title: /^Payment LH-/,
+    name: "One payment",
+    open: async (page) => {
+      await goToResult(page, "Keep it pending");
+      await page.getByRole("link", { name: "See what the shop sees" }).click();
+      await page.waitForURL("**/shop/payments/*");
+    },
+  },
+  { title: "Payment not found", open: (page) => page.goto("/shop/payments/unknown") },
   { title: "Order not found", open: (page) => page.goto("/pay/unknown") },
   { title: "Page not found", open: (page) => page.goto("/unknown") },
 ];
@@ -38,8 +53,8 @@ for (const colorScheme of ["dark", "light"] as const) {
   test.describe(`${colorScheme} theme`, () => {
     test.use({ colorScheme });
 
-    for (const { title, open } of screens) {
-      test(title, async ({ page }) => {
+    for (const { title, name, open } of screens) {
+      test(name ?? String(title), async ({ page }) => {
         await open(page);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         // Next.js can send the title a moment after the page, so wait for it.

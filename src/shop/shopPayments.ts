@@ -1,6 +1,6 @@
-import type { Payment } from "@/payments/payment";
+import type { Payment, StatusChange } from "@/payments/payment";
 import type { PaymentStore } from "@/payments/paymentStore";
-import type { ResultStatus } from "@/payments/status";
+import type { PaymentStatus, ResultStatus } from "@/payments/status";
 
 // What the shop's page shows about a payment. The page is public, so there is
 // nothing here about the customer or their account.
@@ -11,13 +11,15 @@ export type ShopPayment = {
   bank: { id: string; name: string };
   // When the payment was created, as an ISO date in UTC.
   startedAt: string;
+  // Every status it has had, oldest first.
+  history: StatusChange[];
   status: ResultStatus;
 };
 
 function toShopPayment({ id, reference, amountPence, bank, history, status }: Payment) {
   // The customer has not been to their bank yet, so the shop has nothing to do.
   if (status === "created" || !bank) return [];
-  return [{ id, reference, amountPence, bank, startedAt: history[0]!.at, status }];
+  return [{ id, reference, amountPence, bank, startedAt: history[0]!.at, history, status }];
 }
 
 // The payments with these IDs that have a result to show, newest first.
@@ -33,6 +35,11 @@ export async function listShopPayments(
 
 export const filters = ["all", "attention", "paid", "not-paid"] as const;
 export type Filter = (typeof filters)[number];
+
+// Still waiting for the bank, so the shop must not ship it yet.
+export function isWaiting(status: PaymentStatus): boolean {
+  return status === "pending" || status === "checking";
+}
 
 const statusesIn: Record<Exclude<Filter, "all">, ResultStatus[]> = {
   attention: ["pending", "checking"],

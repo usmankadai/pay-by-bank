@@ -6,7 +6,7 @@ import { sampleNow, samplePayments } from "./samplePayments";
 const meta = {
   title: "Blocks/PaymentTable",
   component: PaymentTable,
-  args: { payments: samplePayments, now: sampleNow },
+  args: { payments: Object.values(samplePayments), now: sampleNow },
 } satisfies Meta<typeof PaymentTable>;
 
 export default meta;
@@ -43,7 +43,7 @@ export const LongBankName: Story = {
   args: {
     payments: [
       {
-        ...samplePayments[4]!,
+        ...samplePayments.expired,
         bank: { id: "long", name: "The Northern Counties and Islands Building Society" },
       },
     ],
