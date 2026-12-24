@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { walnutDeskLamp } from "@/config/products";
+import { mode } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
 import { resultContent } from "@/screens/ResultScreen/resultContent";
 import { ResultScreen } from "@/screens/ResultScreen/ResultScreen";
@@ -26,10 +27,11 @@ export default async function ResultPage({ params }: PageProps<"/pay/[paymentId]
       payment={payment}
       status={payment.status}
       bankName={payment.bank.name}
+      mode={mode}
       onTryAgain={payAgain.bind(null, payment.id)}
       onUseDifferentBank={changeBank.bind(null, payment.id)}
       onCheckAgain={checkAgain.bind(null, payment.id)}
-      onStartOver={startDemoAgain}
+      onStartOver={mode === "demo" ? startDemoAgain : undefined}
     />
   );
 }

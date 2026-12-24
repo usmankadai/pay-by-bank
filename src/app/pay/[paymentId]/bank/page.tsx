@@ -4,7 +4,7 @@ import { BankSearch } from "@/components/BankSearch/BankSearch";
 import { BankSearchLoading } from "@/components/BankSearch/BankSearchLoading";
 import { walnutDeskLamp } from "@/config/products";
 import { loadBanks } from "@/payments/chooseBank";
-import { paymentProvider } from "@/payments/currentProvider";
+import { mode, paymentProvider } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
 import { BanksUnavailable } from "@/screens/ChooseBankScreen/BanksUnavailable";
 import { ChooseBankScreen } from "@/screens/ChooseBankScreen/ChooseBankScreen";
@@ -22,7 +22,7 @@ export default async function BankPage({ params }: PageProps<"/pay/[paymentId]/b
   if (payment.status !== "created") redirect(`/pay/${payment.id}`);
 
   return (
-    <ChooseBankScreen product={walnutDeskLamp} order={payment}>
+    <ChooseBankScreen product={walnutDeskLamp} order={payment} mode={mode}>
       {/* Shows the page straight away, and the banks when they arrive. */}
       <Suspense fallback={<BankSearchLoading />}>
         <Banks paymentId={payment.id} />

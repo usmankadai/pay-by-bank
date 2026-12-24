@@ -9,6 +9,7 @@ import { StatusIcon } from "@/components/StatusIcon/StatusIcon";
 import { StepHeading } from "@/components/StepHeading/StepHeading";
 import type { Product } from "@/config/products";
 import { shop } from "@/config/shop";
+import type { Mode } from "@/payments/mode";
 import { formatPence } from "@/payments/money";
 import type { ResultStatus } from "@/payments/status";
 import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
@@ -20,6 +21,7 @@ type ResultScreenProps = {
   payment: { reference: string; amountPence: number; payee: string };
   status: ResultStatus;
   bankName: string;
+  mode: Mode;
   onTryAgain: () => void | Promise<void>;
   onUseDifferentBank: () => void | Promise<void>;
   // Returns the time it was checked.
@@ -41,6 +43,7 @@ export function ResultScreen({
   payment,
   status,
   bankName,
+  mode,
   onTryAgain,
   onUseDifferentBank,
   onCheckAgain,
@@ -113,7 +116,7 @@ export function ResultScreen({
             </form>
           )}
 
-          <DemoNotice />
+          <DemoNotice mode={mode} />
         </div>
       </div>
     </CheckoutLayout>

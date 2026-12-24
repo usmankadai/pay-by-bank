@@ -15,6 +15,7 @@ const meta = {
     payment: { reference: "LH-204816", amountPence: 6400, payee: "Lumen House Ltd" },
     status: "paid",
     bankName: "Kestrel Bank",
+    mode: "demo",
     onTryAgain: fn(),
     onUseDifferentBank: fn(),
     onCheckAgain: fn(async () => "14:32:05"),

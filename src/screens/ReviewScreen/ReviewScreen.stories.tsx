@@ -12,6 +12,7 @@ const meta = {
     product: walnutDeskLamp,
     payment: { reference: "LH-204816", amountPence: 6400, payee: "Lumen House Ltd" },
     bankName: "Kestrel Bank",
+    mode: "demo",
     changeBankHref: "/pay/123/bank",
     onContinue: fn(),
   },

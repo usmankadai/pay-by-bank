@@ -26,5 +26,7 @@ export default defineConfig({
     command: `pnpm start --port ${port}`,
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
+    // Always demo mode, even if you have Yapily keys in .env.local.
+    env: { YAPILY_APPLICATION_ID: "", YAPILY_APPLICATION_SECRET: "" },
   },
 });
