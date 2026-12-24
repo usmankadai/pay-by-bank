@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { StepHeading } from "@/components/StepHeading/StepHeading";
+import { notFound, redirect } from "next/navigation";
+import { demoBanks } from "@/config/demoBanks";
 import { walnutDeskLamp } from "@/config/products";
 import { paymentStore } from "@/payments/currentStore";
-import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
+import { DemoBankScreen } from "@/screens/DemoBankScreen/DemoBankScreen";
 
-export const metadata: Metadata = { title: "Demo bank" };
+export const metadata: Metadata = { title: "Approve this payment" };
 
-// A stand-in until the demo bank is built.
 export default async function DemoBankPage({ params }: PageProps<"/demo-bank/[paymentId]">) {
   const { paymentId } = await params;
   const payment = await paymentStore.get(paymentId);
   if (!payment) notFound();
 
+  // The shop already has an answer, so show how it went instead.
+  if (payment.status !== "created") redirect(`/pay/${payment.id}`);
+
+  const bank = demoBanks.find((option) => option.id === payment.bank?.id);
+  if (!bank) redirect(`/pay/${payment.id}/bank`);
+
   return (
-    <CheckoutLayout product={walnutDeskLamp} light="on" order={payment}>
-      <StepHeading>{payment.bank?.name}</StepHeading>
-      <p>This is where the demo bank goes. It is not built yet.</p>
-    </CheckoutLayout>
+    <DemoBankScreen
+      product={walnutDeskLamp}
+      payment={payment}
+      bank={bank}
+      answerUrl={`/demo-bank/${payment.id}/answer`}
+    />
   );
 }

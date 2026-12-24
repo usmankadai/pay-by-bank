@@ -46,15 +46,16 @@
   }
 }
 
-// Once there is an order, the step keeps its sheet when it sits beside the photo.
-.sheet {
+// Once there is an order, the step keeps its panel when it sits beside the photo.
+.panel {
   @media (min-width: 48rem) {
     border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     background: var(--sheet);
   }
 }
 
-.plain {
+.plain,
+.full {
   @media (max-width: 47.99rem) {
     > header {
       display: none;
@@ -66,6 +67,22 @@
       border-radius: 0;
       background: none;
       box-shadow: none;
+    }
+  }
+}
+
+.full {
+  .content {
+    padding: 0;
+  }
+
+  @media (max-width: 47.99rem) {
+    .step {
+      padding: 0;
+    }
+
+    .content {
+      max-width: none;
     }
   }
 }

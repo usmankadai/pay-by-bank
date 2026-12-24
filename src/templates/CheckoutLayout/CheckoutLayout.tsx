@@ -7,23 +7,24 @@ type CheckoutLayoutProps = {
   product: Product;
   light: "on" | "dim" | "off";
   order?: Order;
-  // For a step with a lot to read. It leaves out the photo on a phone, and the
-  // panel behind the step.
-  plain?: boolean;
+  // "sheet" puts the step on a panel, over the photo on a phone.
+  // "plain" has no panel, and no photo on a phone. For steps with a lot to read.
+  // "full" is like plain, but the step fills all the space it is given.
+  variant?: "sheet" | "plain" | "full";
   // The current step.
   children: ReactNode;
 };
 
 // Every step of the checkout uses this. On a phone the step slides over the
 // bottom of the photo. On a laptop they sit side by side.
-export function CheckoutLayout({ children, plain = false, ...photo }: CheckoutLayoutProps) {
-  const hasSheet = photo.order && !plain;
+export function CheckoutLayout({ children, variant = "sheet", ...photo }: CheckoutLayoutProps) {
+  const hasPanel = photo.order && variant === "sheet";
 
   return (
-    <div className={`${styles.layout} ${plain ? styles.plain : ""}`}>
+    <div className={`${styles.layout} ${variant === "sheet" ? "" : styles[variant]}`}>
       <OrderPhoto {...photo} />
       <main className={styles.step}>
-        <div className={`${styles.content} ${hasSheet ? styles.sheet : ""}`}>{children}</div>
+        <div className={`${styles.content} ${hasPanel ? styles.panel : ""}`}>{children}</div>
       </main>
     </div>
   );

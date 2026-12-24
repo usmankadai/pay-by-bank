@@ -38,7 +38,7 @@ export const Phone: Story = {
 // No photo on a phone, for a step with a lot to read.
 export const PlainPhone: Story = {
   globals: { viewport: { value: "phone" } },
-  args: { plain: true },
+  args: { variant: "plain" },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector("header")).not.toBeVisible();
     await expect(positions(canvasElement).step.top).toBe(0);

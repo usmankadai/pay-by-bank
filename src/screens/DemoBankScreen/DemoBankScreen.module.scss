@@ -1,0 +1,161 @@
+.bank {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background: var(--bank-page);
+  color: var(--text);
+
+  @media (min-width: 48rem) {
+    overflow: hidden;
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--card-shadow);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 1.5rem 1.5rem 4.75rem;
+  // Starts with only 30% of the lighter colour, so white text is easy to read all
+  // the way across. demoBanks.test.ts checks this for every bank.
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--bank-from) 30%, var(--bank-to)),
+    var(--bank-to) 70%
+  );
+  color: var(--on-bank-icon);
+}
+
+.name {
+  flex-grow: 1;
+  min-width: 0;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.test {
+  flex: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.approve {
+  position: relative;
+  display: grid;
+  gap: 0.875rem;
+  margin: -54px 1rem 0;
+  padding: 1.375rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.payment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+.amount {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.payee {
+  font-size: 0.9375rem;
+
+  > span {
+    display: block;
+  }
+
+  @media (min-width: 24rem) {
+    text-align: right;
+  }
+}
+
+.approveButton {
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--bank-to);
+  box-shadow: var(--bank-button-shadow);
+  color: var(--on-bank-icon);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  // High contrast mode removes backgrounds and shadows, so draw an edge instead.
+  @media (forced-colors: active) {
+    border: 1px solid;
+  }
+}
+
+.problems {
+  padding: 1.375rem 1.5rem 0;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+.problem {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover .label {
+    text-decoration: underline;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--bank-to);
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.note {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.notice {
+  margin-top: auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+}

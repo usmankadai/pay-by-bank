@@ -32,6 +32,10 @@
   --on-bank-icon: #ffffff;
   --bank-icon-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 4px 10px rgb(3 8 22 / 40%);
 
+  // The demo bank's page. Its other colours come from the light theme and the bank.
+  --bank-page: #f4f5f9;
+  --bank-button-shadow: inset 0 1px 0 rgb(255 255 255 / 30%), 0 10px 22px rgb(23 27 40 / 24%);
+
   --radius-button: 16px;
   --radius-card: 22px;
   --radius-sheet: 28px;
