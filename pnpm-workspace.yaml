@@ -2,3 +2,4 @@ ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
   - "@parcel/watcher"
+  - esbuild
