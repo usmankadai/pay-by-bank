@@ -1,0 +1,36 @@
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 74px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--secondary);
+  box-shadow: var(--secondary-shadow);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  // High contrast mode removes backgrounds and shadows, so draw an edge instead.
+  @media (forced-colors: active) {
+    border: 1px solid;
+  }
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
