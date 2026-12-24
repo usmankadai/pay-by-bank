@@ -49,8 +49,9 @@ export async function chooseBank(
   const banks = await loadBanks(provider);
   if (!banks) return `/pay/${payment.id}/bank`;
 
-  if (!banks.some((bank) => bank.id === bankId)) throw new Error("Unknown bank");
+  const bank = banks.find((option) => option.id === bankId);
+  if (!bank) throw new Error("Unknown bank");
 
-  await store.setBank(payment.id, bankId);
+  await store.setBank(payment.id, { id: bank.id, name: bank.name });
   return `/pay/${payment.id}/review`;
 }

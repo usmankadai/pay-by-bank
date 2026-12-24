@@ -53,3 +53,19 @@
     background: var(--sheet);
   }
 }
+
+.plain {
+  @media (max-width: 47.99rem) {
+    > header {
+      display: none;
+    }
+
+    .step {
+      margin-top: 0;
+      padding-top: 1.5rem;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+}

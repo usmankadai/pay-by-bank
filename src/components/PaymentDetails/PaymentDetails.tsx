@@ -1,4 +1,5 @@
 import { formatPence } from "@/payments/money";
+import { DetailList } from "./DetailList";
 import styles from "./PaymentDetails.module.scss";
 
 type PaymentDetailsProps = {
@@ -10,15 +11,15 @@ type PaymentDetailsProps = {
 
 export function PaymentDetails({ payee, amountPence, bankName, reference }: PaymentDetailsProps) {
   return (
-    <dl className={styles.details}>
-      <dt>To</dt>
-      <dd>{payee}</dd>
-      <dt>Amount</dt>
-      <dd>{formatPence(amountPence)}</dd>
-      <dt>From</dt>
-      <dd>{bankName}</dd>
-      <dt>Reference</dt>
-      <dd>{reference}</dd>
-    </dl>
+    <div className={styles.details}>
+      <DetailList
+        rows={[
+          ["To", payee],
+          ["Amount", formatPence(amountPence)],
+          ["From", bankName],
+          ["Reference", reference],
+        ]}
+      />
+    </div>
   );
 }

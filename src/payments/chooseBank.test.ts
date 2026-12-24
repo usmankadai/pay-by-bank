@@ -32,7 +32,7 @@ test("saves the bank and moves on to the review", async () => {
   const { store, id } = await setUp();
 
   expect(await chooseBank(store, demoProvider, id, formFor("beacon"))).toBe(`/pay/${id}/review`);
-  expect((await store.get(id))?.bankId).toBe("beacon");
+  expect((await store.get(id))?.bank).toEqual({ id: "beacon", name: "Beacon" });
 });
 
 test("lets the customer change their mind", async () => {
@@ -40,23 +40,23 @@ test("lets the customer change their mind", async () => {
   await chooseBank(store, demoProvider, id, formFor("beacon"));
   await chooseBank(store, demoProvider, id, formFor("northwold"));
 
-  expect((await store.get(id))?.bankId).toBe("northwold");
+  expect((await store.get(id))?.bank?.id).toBe("northwold");
 });
 
 test("does not change the bank once the payment is with one", async () => {
   const { store, id } = await setUp();
-  await store.setBank(id, "beacon");
+  await store.setBank(id, { id: "beacon", name: "Beacon" });
   await store.setStatus(id, "pending");
 
   expect(await chooseBank(store, demoProvider, id, formFor("northwold"))).toBe(`/pay/${id}`);
-  expect((await store.get(id))?.bankId).toBe("beacon");
+  expect((await store.get(id))?.bank).toEqual({ id: "beacon", name: "Beacon" });
 });
 
 test.each(["", "not-a-bank"])("refuses a bank that is not on the list: %o", async (bankId) => {
   const { store, id } = await setUp();
 
   await expect(chooseBank(store, demoProvider, id, formFor(bankId))).rejects.toThrow();
-  expect((await store.get(id))?.bankId).toBeNull();
+  expect((await store.get(id))?.bank).toBeNull();
 });
 
 test("refuses a payment we do not know", async () => {
@@ -71,7 +71,7 @@ test("goes back to the bank page when the banks cannot be reached", async () => 
   const { store, id } = await setUp();
 
   expect(await chooseBank(store, brokenProvider, id, formFor("beacon"))).toBe(`/pay/${id}/bank`);
-  expect((await store.get(id))?.bankId).toBeNull();
+  expect((await store.get(id))?.bank).toBeNull();
 });
 
 test("does not log what went wrong, only that it did", async () => {
