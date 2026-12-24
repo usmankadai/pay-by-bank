@@ -1,12 +1,13 @@
-import styles from "./page.module.scss";
+import { randomUUID } from "node:crypto";
+import { connection } from "next/server";
+import { walnutDeskLamp } from "@/config/products";
+import { ProductScreen } from "@/screens/ProductScreen/ProductScreen";
+import { payByBank } from "./actions";
 
-export default function HomePage() {
-  return (
-    <main className={styles.page}>
-      <div className={styles.card}>
-        <h1>Pay by bank</h1>
-        <p>This is a demo. The shop is made up, and no real money moves.</p>
-      </div>
-    </main>
-  );
+export default async function ProductPage() {
+  // Build this page again for every visit. Otherwise every visitor would be given
+  // the same payment ID.
+  await connection();
+
+  return <ProductScreen product={walnutDeskLamp} paymentId={randomUUID()} onPay={payByBank} />;
 }

@@ -1,9 +1,10 @@
+import { randomUUID } from "node:crypto";
 import { expect, test } from "vitest";
 import { walnutDeskLamp } from "@/config/products";
 import { demoProvider } from "./demoProvider";
 import { newPayment } from "./payment";
 
-const payment = newPayment(walnutDeskLamp);
+const payment = newPayment(walnutDeskLamp, randomUUID());
 
 test("lists the six demo banks", async () => {
   expect(await demoProvider.listBanks()).toHaveLength(6);

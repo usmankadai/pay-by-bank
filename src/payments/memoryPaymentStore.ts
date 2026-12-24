@@ -21,9 +21,9 @@ export function createMemoryPaymentStore(): PaymentStore {
   // Payments are copied on the way in and out, as they would be with a real
   // database. Otherwise changing one elsewhere would change the saved one too.
   return {
-    async create(payment) {
-      if (payments.has(payment.id)) throw new Error("Payment already exists");
-      payments.set(payment.id, structuredClone(payment));
+    async createOnce(payment) {
+      if (!payments.has(payment.id)) payments.set(payment.id, structuredClone(payment));
+      return structuredClone(find(payment.id));
     },
 
     async get(id) {
