@@ -1,0 +1,36 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.875rem;
+  border-radius: 11px;
+  box-shadow: var(--status-shadow);
+  color: var(--on-status);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paid {
+  background: var(--status-paid);
+}
+
+.pending {
+  background: var(--status-pending);
+}
+
+.checking {
+  background: var(--status-checking);
+}
+
+.declined {
+  background: var(--status-declined);
+}
+
+.cancelled {
+  background: var(--status-cancelled);
+}
+
+.expired {
+  background: var(--status-expired);
+}
