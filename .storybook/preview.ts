@@ -19,6 +19,11 @@ const withTheme: Decorator = (Story, { globals }) => {
 };
 
 const preview: Preview = {
+  // Load our font before each story. Otherwise a test can measure the text while
+  // the browser is still showing a stand-in font, which has different widths.
+  beforeEach: async () => {
+    await Promise.allSettled([...document.fonts].map((font) => font.load()));
+  },
   decorators: [withTheme],
   initialGlobals: { theme: "system" },
   globalTypes: {
