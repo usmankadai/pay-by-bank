@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { readYapilyKeys } from "./mode";
+import { readSiteUrl, readYapilyKeys } from "./mode";
 
 test.each([
   {},
@@ -21,3 +21,17 @@ test("only one key is a mistake, and the error does not show it", () => {
   expect(readSecretOnly).toThrow("Set both");
   expect(readSecretOnly).not.toThrow("a-secret");
 });
+
+test.each([
+  ["http://localhost:3000", "http://localhost:3000"],
+  [" https://example.com/ ", "https://example.com"],
+])("reads the address of the site from %o", (address, expected) => {
+  expect(readSiteUrl({ SITE_URL: address })).toBe(expected);
+});
+
+test.each([undefined, "", "example.com", "localhost:3000"])(
+  "needs a full address for the site, not %o",
+  (address) => {
+    expect(() => readSiteUrl({ SITE_URL: address })).toThrow("Set SITE_URL");
+  },
+);

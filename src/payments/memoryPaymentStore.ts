@@ -1,5 +1,6 @@
 import type { Payment } from "./payment";
 import type { PaymentStore } from "./paymentStore";
+import type { PaymentStatus } from "./status";
 
 // Keeps payments in memory, for local development and tests. They are lost when
 // the server stops.
@@ -16,6 +17,15 @@ export function createMemoryPaymentStore(): PaymentStore {
     const changed = { ...find(id), ...changes };
     payments.set(id, changed);
     return structuredClone(changed);
+  }
+
+  function changeStatus(id: string, status: PaymentStatus): Payment {
+    const payment = find(id);
+    // Checking again and getting the same answer is not a change.
+    if (payment.status === status) return structuredClone(payment);
+
+    const at = new Date().toISOString();
+    return change(id, { status, history: [...payment.history, { status, at }] });
   }
 
   // Payments are copied on the way in and out, as they would be with a real
@@ -35,16 +45,28 @@ export function createMemoryPaymentStore(): PaymentStore {
     },
 
     async setStatus(id, status) {
-      const payment = find(id);
-      // Checking again and getting the same answer is not a change.
-      if (payment.status === status) return structuredClone(payment);
-
-      const at = new Date().toISOString();
-      return change(id, { status, history: [...payment.history, { status, at }] });
+      return changeStatus(id, status);
     },
 
     async setDemoOutcome(id, demoOutcome) {
       return change(id, { demoOutcome });
+    },
+
+    async setYapilyConsentId(id, yapilyConsentId) {
+      if (find(id).sentToYapily) throw new Error("Payment already sent");
+      return change(id, { yapilyConsentId });
+    },
+
+    // Nothing here waits, so two requests cannot both find that it is not sent.
+    async markAsSent(id) {
+      if (find(id).sentToYapily) return false;
+      change(id, { sentToYapily: true });
+      changeStatus(id, "checking");
+      return true;
+    },
+
+    async setYapilyPaymentId(id, yapilyPaymentId) {
+      return change(id, { yapilyPaymentId });
     },
   };
 }

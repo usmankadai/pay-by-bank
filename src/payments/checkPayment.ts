@@ -1,5 +1,6 @@
 import type { PaymentProvider } from "./paymentProvider";
 import type { PaymentStore } from "./paymentStore";
+import { saveAnswer } from "./saveAnswer";
 import type { PaymentStatus } from "./status";
 
 // Asks for the latest status of a payment we are waiting for, and saves it.
@@ -24,5 +25,5 @@ export async function checkPayment(
 
   // "created" would let the customer pay for this order again, which is not safe
   // once their bank may have it.
-  if (status !== "created") await store.setStatus(payment.id, status);
+  if (status !== "created") await saveAnswer(store, payment, status);
 }

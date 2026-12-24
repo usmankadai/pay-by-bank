@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { mode } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
 import { saveDemoAnswer } from "@/payments/demoAnswer";
 
@@ -8,6 +10,8 @@ export async function POST(
   request: Request,
   { params }: RouteContext<"/demo-bank/[paymentId]/answer">,
 ) {
+  if (mode !== "demo") notFound();
+
   const { paymentId } = await params;
   const next = await saveDemoAnswer(paymentStore, paymentId, await request.formData());
 

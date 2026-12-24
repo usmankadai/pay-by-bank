@@ -20,3 +20,13 @@ export function readYapilyKeys(env: Record<string, string | undefined>): YapilyK
   }
   return { applicationId, secret };
 }
+
+// Our own address, such as http://localhost:3000. The bank sends the customer
+// back to it, so sandbox mode cannot work without it.
+export function readSiteUrl(env: Record<string, string | undefined>): string {
+  const url = URL.parse(env.SITE_URL?.trim() ?? "");
+  if (url?.protocol !== "http:" && url?.protocol !== "https:") {
+    throw new Error("Set SITE_URL to the address of this site, such as http://localhost:3000");
+  }
+  return url.origin;
+}

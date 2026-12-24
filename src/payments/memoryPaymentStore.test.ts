@@ -89,3 +89,21 @@ test("keeps its own copy, so changing one elsewhere does nothing", async () => {
   expect(saved?.amountPence).toBe(6400);
   expect(saved?.history).toHaveLength(1);
 });
+
+test("only the first request may send a payment, even if two arrive together", async () => {
+  const { store, payment } = await storeWithPayment();
+  const answers = await Promise.all([store.markAsSent(payment.id), store.markAsSent(payment.id)]);
+
+  expect(answers).toEqual([true, false]);
+  expect(await store.get(payment.id)).toMatchObject({ sentToYapily: true, status: "checking" });
+});
+
+test("keeps the consent a payment was sent with", async () => {
+  const { store, payment } = await storeWithPayment();
+  await store.setYapilyConsentId(payment.id, "first");
+  await store.setYapilyConsentId(payment.id, "second");
+  await store.markAsSent(payment.id);
+
+  await expect(store.setYapilyConsentId(payment.id, "third")).rejects.toThrow("already sent");
+  expect((await store.get(payment.id))?.yapilyConsentId).toBe("second");
+});

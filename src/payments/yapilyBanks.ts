@@ -2,7 +2,7 @@ import { z } from "zod";
 import { plainBankIcon } from "@/config/plainBankIcon";
 import type { Bank } from "./bank";
 import type { YapilyKeys } from "./mode";
-import { getFromYapily } from "./yapilyClient";
+import { askYapily } from "./yapilyClient";
 
 // Yapily's docs do not promise any of these, so each one can be missing. A bank
 // with a gap is then left out, and the others still show.
@@ -20,7 +20,7 @@ const banksSchema = z.object({
 
 // The banks in our Yapily account that can take this payment.
 export async function listYapilyBanks(keys: YapilyKeys): Promise<Bank[]> {
-  const { data } = await getFromYapily(keys, "/institutions", banksSchema);
+  const { data } = await askYapily(keys, "/institutions", { schema: banksSchema });
 
   return data
     .flatMap(({ id, name, environmentType, countries, features }) => {
