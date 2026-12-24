@@ -18,7 +18,7 @@ export function CheckoutLayout({ children, ...photo }: CheckoutLayoutProps) {
     <div className={styles.layout}>
       <OrderPhoto {...photo} />
       <main className={styles.step}>
-        <div className={styles.content}>{children}</div>
+        <div className={`${styles.content} ${photo.order ? styles.sheet : ""}`}>{children}</div>
       </main>
     </div>
   );

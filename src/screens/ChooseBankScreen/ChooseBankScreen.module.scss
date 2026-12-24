@@ -1,0 +1,25 @@
+.banks {
+  margin-top: 1rem;
+}
+
+.unavailable {
+  display: grid;
+  gap: 1.25rem;
+
+  p {
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  strong {
+    display: block;
+    color: var(--text);
+  }
+}
+
+.notice {
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

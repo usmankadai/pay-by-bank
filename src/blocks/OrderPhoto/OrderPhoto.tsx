@@ -37,7 +37,7 @@ export function OrderPhoto({ product, light, order }: OrderPhotoProps) {
       </div>
 
       {order && (
-        <div className={styles.row}>
+        <div className={`${styles.row} ${styles.details}`}>
           <span className={styles.amount}>{formatPence(order.amountPence)}</span>
           <span className={styles.product}>
             {product.name}

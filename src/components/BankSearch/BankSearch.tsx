@@ -7,7 +7,8 @@ import styles from "./BankSearch.module.scss";
 
 type BankSearchProps = {
   banks: Bank[];
-  onChoose: (bankId: string) => void;
+  // The form holds one field, "bankId".
+  onChoose: (form: FormData) => void | Promise<void>;
 };
 
 export function BankSearch({ banks, onChoose }: BankSearchProps) {
@@ -44,14 +45,18 @@ export function BankSearch({ banks, onChoose }: BankSearchProps) {
 
       <h2 className={styles.heading}>{search === "" ? "Popular banks" : "Matching banks"}</h2>
 
-      {/* Safari stops announcing a list when its bullets are hidden. The role keeps it. */}
-      <ul role="list" className={styles.list}>
-        {matches.map((bank) => (
-          <li key={bank.id}>
-            <BankTile bank={bank} onClick={() => onChoose(bank.id)} />
-          </li>
-        ))}
-      </ul>
+      {/* The search box stays outside this form. Inside it, pressing Enter while
+          searching would choose the first bank. */}
+      <form action={onChoose}>
+        {/* Safari stops announcing a list when its bullets are hidden. The role keeps it. */}
+        <ul role="list" className={styles.list}>
+          {matches.map((bank) => (
+            <li key={bank.id}>
+              <BankTile bank={bank} type="submit" name="bankId" value={bank.id} />
+            </li>
+          ))}
+        </ul>
+      </form>
 
       {/* Screen readers read this out when it changes. Everyone else can see the
           list, so the number of banks is hidden and only "not found" is shown. */}

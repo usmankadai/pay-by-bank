@@ -23,7 +23,7 @@
   @media (min-width: 48rem) {
     justify-content: center;
     margin-top: 0;
-    padding: 1.5rem clamp(2rem, 6.9vw, 5.5rem);
+    padding: 1.5rem clamp(0.5rem, 5vw, 4.5rem);
     border-radius: 0;
     background: none;
     box-shadow: none;
@@ -41,5 +41,15 @@
 
   @media (min-width: 48rem) {
     flex-grow: 0;
+    max-width: 37rem;
+    padding: 1.5rem;
+  }
+}
+
+// Once there is an order, the step keeps its sheet when it sits beside the photo.
+.sheet {
+  @media (min-width: 48rem) {
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    background: var(--sheet);
   }
 }
