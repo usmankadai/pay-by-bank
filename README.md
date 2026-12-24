@@ -44,13 +44,14 @@ Three rules follow from this:
 - In demo mode, the bank's answer, because you choose it
 - The payments, although they are saved in a real database
 
-## How I used AI
+## Decisions I made
 
-I used an AI coding agent to build this faster. The product is my work: I chose the problem, designed the screens and set the rules for handling money safely.
+- **Design the bad days first.** I designed all six results before any code, because an unclear payment page is what makes people pay twice.
+- **Build a demo mode.** Yapily's test banks may complete a payment straight away, so they cannot show every result. In demo mode, anyone can see all six.
+- **Treat a payment as paid once it has left the customer's account.** Most UK banks never report more than that, so waiting longer would leave customers wondering for good.
+- **Let the lamp show the result, but never on its own.** It is lit, dim or off, and the words always say the same thing.
 
-The agent wrote code to those rules, in small steps, and nothing went in until I approved it. Every step had to pass automatic tests first. When there was a real choice to make, I made it. For example, I decided when a payment counts as paid.
-
-The rules I gave it are in [AGENTS.md](AGENTS.md).
+I used an AI coding agent to build faster, working from my designs and the rules I wrote in [AGENTS.md](AGENTS.md). I approved each step before it went in.
 
 ## Run it
 
