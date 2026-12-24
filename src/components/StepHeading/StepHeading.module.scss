@@ -1,6 +1,6 @@
 .heading {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--font-size-heading);
   font-weight: 700;
 
   // There is nothing to press here, so a focus ring would only be confusing.
@@ -10,7 +10,7 @@
 }
 
 .large {
-  font-size: 2rem;
+  font-size: var(--font-size-title);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }

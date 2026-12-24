@@ -8,9 +8,9 @@
 .product {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
+  gap: var(--space-l);
+  margin-bottom: var(--space-l);
+  padding-bottom: var(--space-l);
   border-bottom: 1px solid var(--line);
 }
 
@@ -37,7 +37,7 @@
 .name {
   display: block;
   color: var(--text-soft);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-small);
 }
 
 .amount {

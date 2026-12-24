@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.25rem 0.875rem;
+  gap: var(--space-xs) 0.875rem;
   margin: 0.875rem 0 0;
 }
 
@@ -32,7 +32,7 @@
 .description {
   margin: 0.875rem 0 0;
   color: var(--text-soft);
-  font-size: 1.0625rem;
+  font-size: var(--font-size-large);
 }
 
 .pay {
@@ -41,11 +41,11 @@
   gap: 0.875rem;
   // Sits at the bottom of a phone screen, near the thumb.
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: var(--space-xl);
 }
 
 .notice {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: var(--font-size-note);
 }

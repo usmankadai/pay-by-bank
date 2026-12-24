@@ -5,10 +5,10 @@
 .message {
   margin: 0;
   color: var(--text-soft);
-  font-size: 0.9375rem;
+  font-size: var(--font-size-small);
 
   // Always on the page, so screen readers notice when words appear in it.
   &:not(:empty) {
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-m);
   }
 }
