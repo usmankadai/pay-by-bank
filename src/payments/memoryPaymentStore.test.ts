@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { walnutDeskLamp } from "@/config/products";
 import { createMemoryPaymentStore } from "./memoryPaymentStore";
@@ -13,8 +14,8 @@ afterEach(() => {
 
 async function storeWithPayment() {
   const store = createMemoryPaymentStore();
-  const payment = newPayment(walnutDeskLamp);
-  await store.create(payment);
+  const payment = newPayment(walnutDeskLamp, randomUUID());
+  await store.createOnce(payment);
   return { store, payment };
 }
 
@@ -31,9 +32,12 @@ test("has nothing for an ID it does not know", async () => {
   await expect(store.setDemoOutcome("unknown", "paid")).rejects.toThrow("Payment not found");
 });
 
-test("does not save over a payment that already exists", async () => {
+test("keeps the first payment when the same ID is saved again", async () => {
   const { store, payment } = await storeWithPayment();
-  await expect(store.create(payment)).rejects.toThrow("Payment already exists");
+  const second = { ...payment, reference: "LH-000000" };
+
+  expect(await store.createOnce(second)).toEqual(payment);
+  expect(await store.get(payment.id)).toEqual(payment);
 });
 
 test("saves the bank and the demo outcome without touching the rest", async () => {

@@ -27,11 +27,11 @@ export type Payment = {
   demoOutcome: ResultStatus | null;
 };
 
-// Takes only the product, so there is no way to pass in an amount, payee or
-// reference that came from the browser.
-export function newPayment(product: Product): Payment {
+// Takes only the product and an ID, so there is no way to pass in an amount,
+// payee or reference that came from the browser.
+export function newPayment(product: Product, id: string): Payment {
   return {
-    id: randomUUID(),
+    id,
     productId: product.id,
     amountPence: product.pricePence,
     payee: shop.payee,

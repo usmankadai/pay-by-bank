@@ -42,6 +42,17 @@ const preview: Preview = {
     },
   },
   parameters: {
+    options: {
+      // From the smallest pieces to whole screens.
+      storySort: { order: ["Foundations", "Components", "Blocks", "Templates", "Screens"] },
+    },
+    viewport: {
+      options: {
+        smallPhone: { name: "Small phone", styles: { width: "320px", height: "640px" } },
+        phone: { name: "Phone", styles: { width: "390px", height: "844px" } },
+        laptop: { name: "Laptop", styles: { width: "1280px", height: "820px" } },
+      },
+    },
     // Our own themes set the background, so hide Storybook's background picker.
     backgrounds: { disable: true },
     a11y: {

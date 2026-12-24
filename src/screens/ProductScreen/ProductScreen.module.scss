@@ -1,0 +1,51 @@
+.name {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+
+  @media (min-width: 48rem) {
+    font-size: 2.875rem;
+  }
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.875rem;
+  margin: 0.875rem 0 0;
+}
+
+.amount {
+  font-size: 2.375rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.delivery {
+  color: var(--text-muted);
+}
+
+.description {
+  margin: 0.875rem 0 0;
+  color: var(--text-soft);
+  font-size: 1.0625rem;
+}
+
+.pay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  // Sits at the bottom of a phone screen, near the thumb.
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.notice {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}

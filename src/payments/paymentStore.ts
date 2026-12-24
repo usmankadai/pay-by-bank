@@ -7,7 +7,9 @@ import type { PaymentStatus, ResultStatus } from "./status";
 // The three "set" functions return the payment as it is after the change, and
 // throw an error if there is no such payment.
 export interface PaymentStore {
-  create(payment: Payment): Promise<void>;
+  // Saves the payment, unless there is already one with the same ID. Either way
+  // it returns the saved one, so doing it twice never makes a second payment.
+  createOnce(payment: Payment): Promise<Payment>;
   get(id: string): Promise<Payment | null>;
   setBank(id: string, bankId: string): Promise<Payment>;
   setStatus(id: string, status: PaymentStatus): Promise<Payment>;

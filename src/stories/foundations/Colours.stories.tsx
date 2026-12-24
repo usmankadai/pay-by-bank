@@ -26,6 +26,7 @@ const gradients = [
       ...statuses.map(({ name }) => `--status-${name}-text`),
     ],
   },
+  { token: "--sheet", text: textColours.map(({ token }) => token) },
   { token: "--primary", text: ["--primary-text"] },
   { token: "--secondary", text: ["--text"] },
 ];
