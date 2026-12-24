@@ -150,3 +150,19 @@ test("a new order after a paid one is a new payment", async ({ page }) => {
   await page.waitForURL("**/bank");
   expect(paymentId(page)).not.toBe(paid);
 });
+
+test("no page can show the checkout inside itself", async ({ page }) => {
+  await goToReview(page);
+  const refused = page.waitForEvent("console", (message) =>
+    message.text().includes("frame-ancestors"),
+  );
+
+  // Even our own page is refused, so another site is too.
+  await page.evaluate(() => {
+    const frame = document.createElement("iframe");
+    frame.src = location.href;
+    document.body.append(frame);
+  });
+  await refused;
+  await expect(page.frameLocator("iframe").getByRole("heading", { level: 1 })).toHaveCount(0);
+});

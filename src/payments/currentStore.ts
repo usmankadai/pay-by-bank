@@ -1,12 +1,13 @@
 import "server-only";
 import { Pool } from "pg";
+import { readDatabaseUrl } from "./databaseUrl";
 import { createMemoryPaymentStore } from "./memoryPaymentStore";
 import type { PaymentStore } from "./paymentStore";
 import { createPostgresPaymentStore } from "./postgresPaymentStore";
 
 // Uses the database when there is one, and memory when there is not.
 function createStore(): PaymentStore {
-  const connectionString = process.env.DATABASE_URL?.trim();
+  const connectionString = readDatabaseUrl(process.env);
   if (!connectionString) return createMemoryPaymentStore();
 
   // The pool keeps a few connections open and shares them between requests. The
