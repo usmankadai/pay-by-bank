@@ -46,9 +46,11 @@ Three rules follow from this:
 
 ## How I used AI
 
-A coding agent wrote most of the code. I designed the screens, and wrote the rules it had to follow in [AGENTS.md](AGENTS.md). It worked in small steps, each in its own pull request with its tests, and I decided what to merge.
+I used an AI coding agent to build this faster. The product is my work: I chose the problem, designed the screens and set the rules for handling money safely.
 
-It stopped to ask me before the bigger choices. One example is counting a payment as paid once it has left the customer's account. I chose that because most UK banks never report more than that.
+The agent wrote code to those rules, in small steps, and nothing went in until I approved it. Every step had to pass automatic tests first. When there was a real choice to make, I made it. For example, I decided when a payment counts as paid.
+
+The rules I gave it are in [AGENTS.md](AGENTS.md).
 
 ## Run it
 
