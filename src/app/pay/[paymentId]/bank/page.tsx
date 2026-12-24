@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BankSearch } from "@/components/BankSearch/BankSearch";
@@ -9,9 +8,10 @@ import { paymentProvider } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
 import { BanksUnavailable } from "@/screens/ChooseBankScreen/BanksUnavailable";
 import { ChooseBankScreen } from "@/screens/ChooseBankScreen/ChooseBankScreen";
+import { stepTitle } from "../stepTitle";
 import { saveBank } from "./actions";
 
-export const metadata: Metadata = { title: "Choose your bank" };
+export const generateMetadata = stepTitle("Choose your bank");
 
 export default async function BankPage({ params }: PageProps<"/pay/[paymentId]/bank">) {
   const { paymentId } = await params;

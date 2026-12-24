@@ -1,0 +1,15 @@
+.message {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.875rem;
+
+  p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 1.0625rem;
+  }
+
+  strong {
+    color: var(--text);
+  }
+}

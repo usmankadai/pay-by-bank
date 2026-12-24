@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn } from "storybook/test";
 import { Button } from "./Button";
+import { ButtonLink } from "./ButtonLink";
 
 const meta = {
   title: "Components/Button",
@@ -74,5 +75,15 @@ export const LongLabel: Story = {
     const button = canvas.getByRole("button");
     await expect(button.offsetWidth).toBeLessThanOrEqual(272);
     await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+  },
+};
+
+// The same look for going to another page.
+export const AsALink: Story = {
+  render: () => <ButtonLink href="/">Back to the start</ButtonLink>,
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Back to the start" });
+    await expect(link).toHaveAttribute("href", "/");
+    await expect(link.offsetHeight).toBeGreaterThanOrEqual(54);
   },
 };

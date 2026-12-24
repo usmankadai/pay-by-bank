@@ -12,6 +12,7 @@ const brokenProvider = {
 };
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -79,4 +80,29 @@ test("does not log what went wrong, only that it did", async () => {
   expect(await loadBanks(brokenProvider)).toBeNull();
   expect(log).toHaveBeenCalledTimes(1);
   expect(JSON.stringify(log.mock.calls)).not.toContain("secret-key");
+});
+
+test("stops waiting after 10 seconds", async () => {
+  vi.useFakeTimers();
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const neverAnswers = { ...demoProvider, listBanks: () => new Promise<never>(() => {}) };
+
+  let banks: unknown = "still waiting";
+  void loadBanks(neverAnswers).then((result) => (banks = result));
+
+  await vi.advanceTimersByTimeAsync(9_900);
+  expect(banks).toBe("still waiting");
+  await vi.advanceTimersByTimeAsync(100);
+  expect(banks).toBeNull();
+});
+
+test("does not leave the timer running once the banks arrive", async () => {
+  vi.useFakeTimers();
+  expect(await loadBanks(demoProvider)).toHaveLength(6);
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("treats an empty list as not being able to load the banks", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  expect(await loadBanks({ ...demoProvider, listBanks: async () => [] })).toBeNull();
 });
