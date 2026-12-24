@@ -4,7 +4,9 @@ A demo checkout where you buy one lamp and pay straight from your bank account.
 
 Most payment demos show the payment working. I built this one to show what the customer sees when it does not: when a payment is slow, declined, cancelled, timed out or unknown.
 
-**[Try it](https://pay-by-bank-ecru.vercel.app)**. Pick any bank, then choose what happens to your payment.
+**[Try it](https://pay-by-bank.usmankadai.dev)**. Pick any bank, then choose what happens to your payment.
+
+**[See every screen and component](https://pay-by-bank-storybook.usmankadai.dev)** in Storybook, in light and dark.
 
 ![Three results side by side: waiting for your bank, still checking, and payment declined](docs/images/results.jpg)
 
