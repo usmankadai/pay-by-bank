@@ -1,6 +1,6 @@
 # The database
 
-Payments are saved in PostgreSQL. Without a database the site still works, but it keeps payments in memory and loses them when the server stops.
+Payments are saved in PostgreSQL. Without a database the site still works on your computer, but it keeps payments in memory and loses them when the server stops. On Vercel a database is required. See [deploying.md](deploying.md).
 
 ## Set one up on your computer
 
