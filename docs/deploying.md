@@ -10,7 +10,19 @@ The site runs on Vercel, with a PostgreSQL database from Neon. Both have a free 
 4. **Build it again.** In Vercel, open **Deployments** and redeploy the one that failed.
 5. **Try it.** Pay for the lamp, then open the result page's address again. The payment should still be there.
 
+6. **Add the address.** In the project, open **Domains**, choose **Add Existing** and type the address. Mine is `pay-by-bank.usmankadai.dev`. Vercel already looks after `usmankadai.dev`, so there was nothing else to set up.
+
 After that, Vercel builds every pull request as a preview, and puts `main` online after each merge.
+
+## Storybook
+
+Storybook is at `pay-by-bank-storybook.usmankadai.dev`. It is a second Vercel project, made from this same repository:
+
+1. Import the repository again and name the project `pay-by-bank-storybook`.
+2. Choose **Storybook** as the preset, and set the build command to `pnpm build-storybook`. Without that, Vercel may run `pnpm build`, which builds the shop instead. Vercel warns about a possible mismatch because it also finds Next.js. That is expected.
+3. Deploy it, then add its address in the same way.
+
+It needs no database and no keys. It also updates after each merge to `main`.
 
 ## What I decided
 

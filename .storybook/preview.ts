@@ -42,12 +42,6 @@ const preview: Preview = {
     },
   },
   parameters: {
-    options: {
-      // From the smallest pieces to whole screens.
-      storySort: {
-        order: ["Foundations", "Guidelines", "Components", "Blocks", "Templates", "Screens"],
-      },
-    },
     viewport: {
       options: {
         smallPhone: { name: "Small phone", styles: { width: "320px", height: "640px" } },

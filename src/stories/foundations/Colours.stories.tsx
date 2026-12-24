@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import styles from "./Colours.module.scss";
+import { findHexColours } from "./findHexColours";
 
 const statuses = [
   { name: "paid", meaning: "The shop has the money." },
@@ -31,13 +32,13 @@ const gradients = [
   { token: "--secondary", text: ["--text"] },
 ];
 
-// Reads the solid colours out of a gradient token, such as "#1f2d50" and "#18233f".
+// Reads the solid colours out of a gradient token.
 function readColours(token: string): string[] {
   const value = getComputedStyle(document.documentElement).getPropertyValue(token);
-  const colours = value.match(/#[0-9a-f]{6}/gi);
+  const colours = findHexColours(value);
 
   // Without this, a new colour format would leave nothing to check and still pass.
-  if (!colours) throw new Error(`No hex colours found in ${token}: "${value}"`);
+  if (colours.length === 0) throw new Error(`No hex colours found in ${token}: "${value}"`);
 
   return colours;
 }
