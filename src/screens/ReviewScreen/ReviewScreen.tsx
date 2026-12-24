@@ -24,7 +24,7 @@ export function ReviewScreen({
   onContinue,
 }: ReviewScreenProps) {
   return (
-    <CheckoutLayout product={product} light="on" order={payment} plain>
+    <CheckoutLayout product={product} light="on" order={payment} variant="plain">
       <div className={styles.top}>
         <BackLink href={changeBankHref} label="Change bank" />
         <StepHeading>Check your payment</StepHeading>
