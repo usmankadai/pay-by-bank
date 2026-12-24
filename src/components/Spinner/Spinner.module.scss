@@ -1,0 +1,39 @@
+.spinner {
+  width: 64px;
+  height: 64px;
+  color: var(--link);
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.track {
+  stroke: var(--line);
+}
+
+.ring {
+  // pathLength makes the whole ring 100 long, so this draws just over a quarter.
+  stroke-dasharray: 28 72;
+  transform-origin: center;
+  animation: spin 1.1s linear infinite;
+
+  // Fades gently instead of turning, for visitors who ask for less motion.
+  @media (prefers-reduced-motion: reduce) {
+    stroke-dasharray: none;
+    animation: fade 2s ease-in-out infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes fade {
+  50% {
+    opacity: 0.35;
+  }
+}

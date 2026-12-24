@@ -91,7 +91,7 @@ export const NarrowPhone: Story = {
   },
 };
 
-// Takes up the same space as the real list, so nothing jumps when it arrives.
+// As tall as the real list, so the panel does not change size when it arrives.
 export const Loading: Story = {
   render: () => (
     <div style={{ maxWidth: "342px" }}>

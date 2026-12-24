@@ -81,15 +81,19 @@
 }
 
 // Shown while the banks are loading.
-.emptyField {
-  height: 50px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-}
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  // As tall as the search box and three rows of banks, so the panel stays the
+  // same size when the demo banks arrive.
+  min-height: 344px;
 
-.emptyTile {
-  height: 74px;
-  border-radius: var(--radius-button);
-  background: var(--secondary);
-  opacity: 0.5;
+  p {
+    margin: 0;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
 }
