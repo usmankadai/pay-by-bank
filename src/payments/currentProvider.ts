@@ -1,6 +1,11 @@
 import "server-only";
 import { demoProvider } from "./demoProvider";
+import { type Mode, readYapilyKeys } from "./mode";
 import type { PaymentProvider } from "./paymentProvider";
+import { createYapilyProvider } from "./yapilyProvider";
 
-// Sandbox mode will be chosen here, when the Yapily keys are set.
-export const paymentProvider: PaymentProvider = demoProvider;
+const keys = readYapilyKeys(process.env);
+
+export const mode: Mode = keys ? "sandbox" : "demo";
+
+export const paymentProvider: PaymentProvider = keys ? createYapilyProvider(keys) : demoProvider;

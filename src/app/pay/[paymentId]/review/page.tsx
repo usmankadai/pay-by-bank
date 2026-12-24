@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { walnutDeskLamp } from "@/config/products";
+import { mode } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
 import { ReviewScreen } from "@/screens/ReviewScreen/ReviewScreen";
 import { stepTitle } from "../stepTitle";
@@ -21,6 +22,7 @@ export default async function ReviewPage({ params }: PageProps<"/pay/[paymentId]
       product={walnutDeskLamp}
       payment={payment}
       bankName={payment.bank.name}
+      mode={mode}
       changeBankHref={`/pay/${payment.id}/bank`}
       onContinue={goToBank.bind(null, payment.id)}
     />

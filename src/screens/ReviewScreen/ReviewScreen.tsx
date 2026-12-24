@@ -4,6 +4,7 @@ import { Button } from "@/components/Button/Button";
 import { DemoNotice } from "@/components/DemoNotice/DemoNotice";
 import { StepHeading } from "@/components/StepHeading/StepHeading";
 import type { Product } from "@/config/products";
+import type { Mode } from "@/payments/mode";
 import { formatPence } from "@/payments/money";
 import { CheckoutLayout } from "@/templates/CheckoutLayout/CheckoutLayout";
 import styles from "./ReviewScreen.module.scss";
@@ -12,6 +13,7 @@ type ReviewScreenProps = {
   product: Product;
   payment: { reference: string; amountPence: number; payee: string };
   bankName: string;
+  mode: Mode;
   changeBankHref: string;
   onContinue: () => void | Promise<void>;
 };
@@ -20,6 +22,7 @@ export function ReviewScreen({
   product,
   payment,
   bankName,
+  mode,
   changeBankHref,
   onContinue,
 }: ReviewScreenProps) {
@@ -51,7 +54,7 @@ export function ReviewScreen({
       <form action={onContinue} className={styles.agree}>
         <p>You&apos;re agreeing to this one payment. It doesn&apos;t give us access to your account.</p>
         <Button type="submit">Continue to {bankName}</Button>
-        <DemoNotice />
+        <DemoNotice mode={mode} />
       </form>
     </CheckoutLayout>
   );

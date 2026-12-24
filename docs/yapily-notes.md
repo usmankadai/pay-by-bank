@@ -11,7 +11,7 @@ What I found when I read Yapily's docs on 24 December 2026, and what I decided t
 | `ACSC` | Settled on the **customer's** account |
 | `ACCC` | Settled on the **shop's** account |
 
-Only `ACCC` says that the shop has the money. Yapily also says that most UK banks report no further than `ACSC`, so waiting for `ACCC` would leave most customers on "Waiting for your bank" for good. For now, both count as paid.
+Only `ACCC` says that the shop has the money. Yapily also says that most UK banks report no further than `ACSC`, so waiting for `ACCC` would leave most customers on "Waiting for your bank" for good. So I decided that both count as paid.
 
 Yapily does not guarantee that `isoStatus` is there or that it is right.
 
@@ -23,6 +23,12 @@ These all become `checking`:
 - **`isoStatus` `ACCO`**, which is listed but not explained, and `PART`, which is only for bulk payments
 - **`FAILED` with a settlement code.** The two disagree, so I cannot say that no money was taken.
 - **Consent `AUTHORIZED` or `CONSUMED` with no payment status.** The customer has approved, so the payment may have been sent.
+
+## The list of banks
+
+- **Each bank is marked `SANDBOX` or live.** I only accept `SANDBOX`, so a live bank never shows, even if one is added to my Yapily account by mistake.
+- **No field is promised**, so I leave out any bank with something missing and still show the others.
+- **Yapily sends each bank's logo.** I do not use them, so every bank from Yapily has the same plain icon.
 
 ## To remember for sandbox mode
 
@@ -39,4 +45,6 @@ These all become `checking`:
 - [Understanding consents](https://docs.yapily.com/concepts/consent-lifecycle)
 - [Payment consents](https://docs.yapily.com/payments/payment-resources/payment-consents)
 - [Callback URL](https://docs.yapily.com/open-banking-flow/handling-redirects/callback-url)
+- [Get institutions](https://docs.yapily.com/api-reference/institutions/get-institutions)
+- [API authentication](https://docs.yapily.com/getting-started/integration-setup/api-authentication)
 - [Sandbox overview](https://docs.yapily.com/resources/sandbox/overview)

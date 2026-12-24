@@ -80,7 +80,7 @@ export function DemoBankScreen({ product, payment, bank, answerUrl }: DemoBankSc
         </form>
 
         <div className={styles.notice}>
-          <DemoNotice />
+          <DemoNotice mode="demo" />
         </div>
       </div>
     </CheckoutLayout>
