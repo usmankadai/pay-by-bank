@@ -14,6 +14,9 @@ export function StepHeading({ size = "normal", children }: StepHeadingProps) {
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    // On the shop's side this page is only a picture on a phone (see PhoneFrame), so
+    // it must not take the focus from the page around it.
+    if (window.frameElement?.hasAttribute("inert")) return;
     heading.current?.focus();
   }, []);
 

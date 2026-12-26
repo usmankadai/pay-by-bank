@@ -4,6 +4,7 @@ import { mode } from "@/payments/currentProvider";
 import { paymentStore } from "@/payments/currentStore";
 import { ShopPaymentsScreen } from "@/screens/ShopPaymentsScreen/ShopPaymentsScreen";
 import { listShopPayments, readFilter } from "@/shop/shopPayments";
+import { checkMyPayments, confirmMyPayment } from "./actions";
 
 export const metadata: Metadata = { title: "Payments" };
 
@@ -17,6 +18,8 @@ export default async function ShopPaymentsPage({ searchParams }: PageProps<"/sho
       filter={readFilter(show)}
       now={new Date()}
       mode={mode}
+      onCheck={checkMyPayments.bind(null, undefined)}
+      onConfirm={mode === "demo" ? confirmMyPayment : undefined}
     />
   );
 }

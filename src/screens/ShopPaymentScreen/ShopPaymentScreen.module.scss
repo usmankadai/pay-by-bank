@@ -1,0 +1,109 @@
+.columns {
+  display: grid;
+  gap: 2.5rem;
+
+  @media (min-width: 68rem) {
+    grid-template-columns: 1fr auto;
+    gap: 4rem;
+  }
+}
+
+.payment {
+  display: grid;
+  gap: 1.375rem;
+  align-content: start;
+  // Lets long words wrap, where a grid would otherwise grow to fit them.
+  min-width: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.lamp {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: clamp(5.5rem, 26vw, 148px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-card);
+  box-shadow: var(--thumbnail-shadow);
+}
+
+.heading,
+.subheading,
+.amount,
+.product {
+  margin: 0;
+}
+
+.heading {
+  font-size: 1.375rem;
+}
+
+.amount {
+  font-size: clamp(2.5rem, 12vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.product {
+  color: var(--text-soft);
+}
+
+.subheading {
+  font-size: 1.25rem;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-l);
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m) var(--space-xl);
+  align-items: center;
+}
+
+.customer {
+  display: grid;
+  gap: 1.375rem;
+  align-content: start;
+  justify-content: center;
+
+  .subheading {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.notFound {
+  max-width: 34rem;
+
+  h1 {
+    margin: 0;
+  }
+
+  p {
+    margin: var(--space-m) 0 var(--space-xl);
+    color: var(--text-soft);
+  }
+}

@@ -1,5 +1,7 @@
 import { PaymentTable } from "@/blocks/PaymentTable/PaymentTable";
+import { Button } from "@/components/Button/Button";
 import { ButtonLink } from "@/components/Button/ButtonLink";
+import { LiveUpdates } from "@/components/LiveUpdates/LiveUpdates";
 import { PaymentFilters } from "@/components/PaymentFilters/PaymentFilters";
 import type { Mode } from "@/payments/mode";
 import { type Filter, filterPayments, type ShopPayment } from "@/shop/shopPayments";
@@ -12,6 +14,9 @@ type ShopPaymentsScreenProps = {
   filter: Filter;
   now: Date;
   mode: Mode;
+  onCheck: () => Promise<void>;
+  // Demo mode only: plays the part of the bank.
+  onConfirm?: (paymentId: string) => Promise<void>;
 };
 
 function summary(waiting: number): string {
@@ -27,8 +32,17 @@ const nothingFound: Record<Filter, string> = {
   "not-paid": "Every payment is paid or on its way.",
 };
 
-export function ShopPaymentsScreen({ payments, filter, now, mode }: ShopPaymentsScreenProps) {
+export function ShopPaymentsScreen({
+  payments,
+  filter,
+  now,
+  mode,
+  onCheck,
+  onConfirm,
+}: ShopPaymentsScreenProps) {
   const shown = filterPayments(payments, filter);
+  const waiting = filterPayments(payments, "attention");
+  const [newest] = waiting;
 
   return (
     <ShopLayout mode={mode}>
@@ -43,10 +57,18 @@ export function ShopPaymentsScreen({ payments, filter, now, mode }: ShopPayments
         </div>
       ) : (
         <>
-          <p className={styles.summary}>
-            {summary(filterPayments(payments, "attention").length)}
+          {/* Read out by screen readers if it changes while the page is open. */}
+          <p role="status" className={styles.summary}>
+            {summary(waiting.length)}
           </p>
-          <PaymentFilters current={filter} />
+          <div className={styles.controls}>
+            <PaymentFilters current={filter} />
+            {newest && onConfirm && (
+              <form action={onConfirm.bind(null, newest.id)}>
+                <Button type="submit">Demo: bank confirms {newest.reference}</Button>
+              </form>
+            )}
+          </div>
           <div className={styles.payments}>
             {shown.length > 0 ? (
               <PaymentTable payments={shown} now={now} />
@@ -54,6 +76,7 @@ export function ShopPaymentsScreen({ payments, filter, now, mode }: ShopPayments
               <p className={styles.nothing}>{nothingFound[filter]}</p>
             )}
           </div>
+          {newest && <LiveUpdates onCheck={onCheck} />}
         </>
       )}
     </ShopLayout>

@@ -19,6 +19,8 @@ No real money moves, and the shop, Lumen House, is made up. This is my own proje
 3. **Come back.** Anyone can edit the address the customer comes back on, so it only says which payment to look up. The server asks the bank how it went.
 4. **See the result.** The page has its own address, so it still works after a refresh, or if you come back later.
 
+The shop has its own side too. Its [list of payments](https://pay-by-bank.usmankadai.dev/shop/payments) says which orders are safe to ship, and each payment shows its history beside what the customer sees. You only see the payments you made yourself.
+
 There are two modes. The screens never know which one is running.
 
 | Mode | What it uses |
@@ -79,5 +81,4 @@ It is built with Next.js, TypeScript, Sass and PostgreSQL. More on [the database
 ## What comes next
 
 - A real payment through Yapily's sandbox
-- The shop's side: a list of payments, and each one beside what its customer sees
-- Webhooks, so that Yapily tells the shop about changes and nobody has to press "Check again"
+- Webhooks, so that Yapily tells the shop about changes and it does not have to keep asking

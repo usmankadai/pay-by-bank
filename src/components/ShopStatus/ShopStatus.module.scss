@@ -1,0 +1,29 @@
+.status {
+  padding: 1.375rem var(--space-xl);
+  border-radius: var(--radius-card);
+  box-shadow: var(--status-shadow);
+  color: var(--on-status);
+
+  // High contrast mode removes the background, so draw an edge instead.
+  @media (forced-colors: active) {
+    border: 1px solid;
+  }
+}
+
+@each $status in paid, pending, checking, declined, cancelled, expired {
+  .#{$status} {
+    background: var(--status-#{$status});
+  }
+}
+
+.heading,
+.reason {
+  margin: 0;
+}
+
+.heading {
+  margin-bottom: var(--space-xs);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}

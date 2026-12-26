@@ -13,8 +13,14 @@ export const generateMetadata = stepTitle(({ status, amountPence, bank }) =>
     : resultContent(status, { amountPence, bankName: bank.name }).heading,
 );
 
-export default async function ResultPage({ params }: PageProps<"/pay/[paymentId]">) {
+export default async function ResultPage({
+  params,
+  searchParams,
+}: PageProps<"/pay/[paymentId]">) {
   const { paymentId } = await params;
+  // The shop's page shows this one on a phone, as the customer would see it. The
+  // extras for people trying the demo are left out there.
+  const isOnShopPage = (await searchParams).view === "shop";
   const payment = await paymentStore.get(paymentId);
   if (!payment) notFound();
 
@@ -31,7 +37,8 @@ export default async function ResultPage({ params }: PageProps<"/pay/[paymentId]
       onTryAgain={payAgain.bind(null, payment.id)}
       onUseDifferentBank={changeBank.bind(null, payment.id)}
       onCheckAgain={checkAgain.bind(null, payment.id)}
-      onStartOver={mode === "demo" ? startDemoAgain : undefined}
+      onStartOver={mode === "demo" && !isOnShopPage ? startDemoAgain : undefined}
+      shopUrl={isOnShopPage ? undefined : `/shop/payments/${payment.id}`}
     />
   );
 }

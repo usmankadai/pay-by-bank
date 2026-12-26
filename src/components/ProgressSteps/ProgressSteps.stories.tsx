@@ -58,6 +58,24 @@ export const AllDone: Story = {
   },
 };
 
+// The shop's side, where each note is a time.
+export const History: Story = {
+  args: {
+    variant: "history",
+    steps: [
+      { label: "Payment created", note: "14:32", state: "done" },
+      { label: "Kestrel Bank declined it", note: "14:33", state: "stopped" },
+    ],
+  },
+  play: async ({ canvas }) => {
+    // Green would make it look as if the payment had worked.
+    const [done, stopped] = canvas
+      .getAllByRole("listitem")
+      .map((step) => getComputedStyle(step, "::before").backgroundColor);
+    await expect(stopped).not.toBe(done);
+  },
+};
+
 // The narrowest phone we support: 320px, less the page margins.
 export const LongBankName: Story = {
   args: {

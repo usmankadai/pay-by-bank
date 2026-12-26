@@ -151,18 +151,21 @@ test("a new order after a paid one is a new payment", async ({ page }) => {
   expect(paymentId(page)).not.toBe(paid);
 });
 
-test("no page can show the checkout inside itself", async ({ page }) => {
-  await goToReview(page);
+test("another site cannot show the checkout inside its own page", async ({ page }) => {
   const refused = page.waitForEvent("console", (message) =>
     message.text().includes("frame-ancestors"),
   );
 
-  // Even our own page is refused, so another site is too.
-  await page.evaluate(() => {
+  // To a browser, 127.0.0.1 is a different site from localhost, even though both
+  // are this computer.
+  await page.goto("/");
+  const address = new URL(page.url());
+  address.hostname = "127.0.0.1";
+  await page.evaluate((src) => {
     const frame = document.createElement("iframe");
-    frame.src = location.href;
+    frame.src = src;
     document.body.append(frame);
-  });
+  }, address.href);
   await refused;
   await expect(page.frameLocator("iframe").getByRole("heading", { level: 1 })).toHaveCount(0);
 });
